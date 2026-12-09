@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AR Protection Coordination Simulator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <div class="header-title">
+            <h1>AR Protection Coordination Simulator</h1>
+            <p>24 kV Distribution Network</p>
+        </div>
+
+        <div class="header-info">
+            <p>Hanoi University of Science and Technology</p>
+            <p>EE4116E - Automation and Control in Power Systems</p>
+        </div>
+    </header>
+
+
+    <!-- TAB NAVIGATION -->
+    <nav class="tab-navigation" role="tablist" aria-label="Application sections">
+
+        <button type="button" class="tab-button active"
+                id="btn-theory" role="tab"
+                aria-selected="true" aria-controls="tab-theory"
+                data-tab="tab-theory">
+            01. Theory
+        </button>
+
+        <button type="button" class="tab-button"
+                id="btn-source" role="tab"
+                aria-selected="false" aria-controls="tab-source"
+                data-tab="tab-source">
+            02. Source &amp; Substation
+        </button>
+
+        <button type="button" class="tab-button"
+                id="btn-feeder" role="tab"
+                aria-selected="false" aria-controls="tab-feeder"
+                data-tab="tab-feeder">
+            03. Feeder &amp; Loads
+        </button>
+
+        <button type="button" class="tab-button"
+                id="btn-relay" role="tab"
+                aria-selected="false" aria-controls="tab-relay"
+                data-tab="tab-relay">
+            04. Feeder Relay
+        </button>
+
+        <button type="button" class="tab-button"
+                id="btn-recloser" role="tab"
+                aria-selected="false" aria-controls="tab-recloser"
+                data-tab="tab-recloser">
+            05. Recloser Settings
+        </button>
+
+        <button type="button" class="tab-button"
+                id="btn-coordination" role="tab"
+                aria-selected="false" aria-controls="tab-coordination"
+                data-tab="tab-coordination">
+            06. T-I Coordination
+        </button>
+
+        <button type="button" class="tab-button"
+                id="btn-simulation" role="tab"
+                aria-selected="false" aria-controls="tab-simulation"
+                data-tab="tab-simulation">
+            07. Simulation
+        </button>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TAB 1 -->
+        <section id="tab-theory" class="tab-content active"
+                 role="tabpanel" aria-labelledby="btn-theory">
+
+            <h2>01. Theoretical Background</h2>
+
+            <p>
+                Automatic reclosing principles, commercial recloser
+                equipment, and protection coordination.
+            </p>
+
+            <div class="content-panel">
+                <p>Theoretical content will be developed in Milestone 1.</p>
+            </div>
+
+        </section>
+
+
+        <!-- TAB 2 -->
+        <section id="tab-source" class="tab-content"
+                 role="tabpanel" aria-labelledby="btn-source" hidden>
+
+            <h2>02. 110 kV System and 110/24 kV Substation</h2>
+
+            <p>
+                Power source, transformer parameters,
+                and equivalent impedance calculation.
+            </p>
+
+            <div class="content-panel">
+                <p>To be developed in Milestone 2.</p>
+            </div>
+
+        </section>
+
+
+        <!-- TAB 3 -->
+        <section id="tab-feeder" class="tab-content"
+                 role="tabpanel" aria-labelledby="btn-feeder" hidden>
+
+            <h2>03. 24 kV Distribution Feeder and Loads</h2>
+
+            <p>
+                Feeder configuration, line segments, distribution
+                transformers, fuses, and short-circuit calculation.
+            </p>
+
+            <div class="content-panel">
+                <p>To be developed in Milestone 2.</p>
+            </div>
+
+        </section>
+
+
+        <!-- TAB 4 -->
+        <section id="tab-relay" class="tab-content"
+                 role="tabpanel" aria-labelledby="btn-relay" hidden>
+
+            <h2>04. Feeder Protection Relay Settings</h2>
+
+            <p>
+                Phase and earth overcurrent protection,
+                pickup currents, and operating characteristics.
+            </p>
+
+            <div class="content-panel">
+                <p>To be developed in Milestone 3.</p>
+            </div>
+
+        </section>
+
+
+        <!-- TAB 5 -->
+        <section id="tab-recloser" class="tab-content"
+                 role="tabpanel" aria-labelledby="btn-recloser" hidden>
+
+            <h2>05. Automatic Recloser Settings</h2>
+
+            <p>
+                Schneider Electric U-Series 27 kV,
+                ADVC controller, and WSOS5-inspired configuration.
+            </p>
+
+            <div class="content-panel">
+                <p>To be developed in Milestone 3.</p>
+            </div>
+
+        </section>
+
+
+        <!-- TAB 6 -->
+        <section id="tab-coordination" class="tab-content"
+                 role="tabpanel" aria-labelledby="btn-coordination" hidden>
+
+            <h2>06. Time-Current Protection Coordination</h2>
+
+            <p>
+                Time-current characteristics of the feeder relay,
+                automatic recloser, and drop-out fuses.
+            </p>
+
+            <div class="content-panel">
+                <p>To be developed in Milestone 3.</p>
+            </div>
+
+        </section>
+
+
+        <!-- TAB 7 -->
+        <section id="tab-simulation" class="tab-content"
+                 role="tabpanel" aria-labelledby="btn-simulation" hidden>
+
+            <h2>07. Single-Line Diagram and Fault Simulation</h2>
+
+            <p>
+                Dynamic network visualization, protection operation,
+                automatic reclosing, and event logging.
+            </p>
+
+            <div class="content-panel">
+                <p>To be developed in Milestone 4.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <span>Nguyen Viet Y | Student ID: 20232437</span>
+        <span>Educational Simulator | Version 0.1.0</span>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
