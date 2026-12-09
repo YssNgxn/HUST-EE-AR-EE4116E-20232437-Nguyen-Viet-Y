@@ -7,7 +7,10 @@
     <title>AR Protection Coordination Simulator</title>
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+      href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/theory.css') }}">
 </head>
 
 <body>
@@ -95,9 +98,7 @@
                 equipment, and protection coordination.
             </p>
 
-            <div class="content-panel">
-                <p>Theoretical content will be developed in Milestone 1.</p>
-            </div>
+            {% include "tabs/theory.html" %}
 
         </section>
 
@@ -221,6 +222,7 @@
 
     <!-- JAVASCRIPT -->
     <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/theory.js') }}"></script>
 
 </body>
 </html>

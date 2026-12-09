@@ -1,0 +1,5297 @@
+<div class="theory-layout">
+
+    <!-- THEORY SIDEBAR -->
+    <aside class="theory-sidebar">
+
+        <h3>CONTENTS</h3>
+
+        <button class="theory-button active"
+                data-topic="theory-introduction">
+            1. Introduction to Automatic Reclosing
+        </button>
+
+        <button class="theory-button"
+                data-topic="theory-hardware">
+            2. Recloser Hardware and Operating Principle
+        </button>
+
+        <button class="theory-button"
+                data-topic="theory-schneider">
+            3. Schneider U-Series and ADVC Controller
+        </button>
+
+        <button class="theory-button"
+                data-topic="theory-sequence">
+            4. Automatic Reclosing Sequence
+        </button>
+
+        <button class="theory-button"
+                data-topic="theory-logic">
+            5. AR Initiation and Blocking Logic
+        </button>
+
+        <button class="theory-button"
+                data-topic="theory-coordination">
+            6. Three-Level Protection Coordination
+        </button>
+
+        <button class="theory-button"
+                data-topic="theory-tcc">
+            7. Time-Current Characteristics and Selectivity
+        </button>
+
+        <button class="theory-button"
+                data-topic="theory-factors">
+            8. Factors Affecting Protection Coordination
+        </button>
+
+    </aside>
+
+
+    <!-- THEORY CONTENT -->
+    <div class="theory-content">
+
+        <!-- TOPIC 1 -->
+        <!-- TOPIC 1 -->
+<article id="theory-introduction"
+         class="theory-topic active">
+
+    <h3>1. Introduction to Automatic Reclosing</h3>
+
+    <h4>1.1. Definition and Purpose</h4>
+
+    <p>
+        Automatic Reclosing (AR), designated as ANSI
+        function 79, automatically restores a power
+        circuit following a protection trip when the
+        configured reclosing conditions are satisfied.
+    </p>
+
+    <p>
+        Overhead distribution lines are frequently
+        exposed to temporary faults caused by lightning,
+        vegetation, and external environmental conditions.
+        Many of these faults disappear after the
+        fault current is interrupted.
+    </p>
+
+    <div class="theory-note">
+        <strong>Main objective:</strong>
+        Restore power supply after temporary faults
+        and reduce unnecessary service interruptions.
+    </div>
+
+
+    <h4>1.2. Basic Operating Principle</h4>
+
+    <div class="theory-flow">
+
+        <div class="flow-step">
+            <strong>Normal Operation</strong>
+            <span>Recloser closed</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step fault-step">
+            <strong>Fault Detection</strong>
+            <span>Protection pickup</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Tripping</strong>
+            <span>Fault current interrupted</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Dead Time</strong>
+            <span>Wait before reclosing</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Reclosing</strong>
+            <span>Re-energize the feeder</span>
+        </div>
+
+    </div>
+
+    <div class="theory-card-grid">
+
+        <div class="theory-info-card">
+            <h5 class="text-success">Successful Reclosing</h5>
+            <p>
+                If the fault has disappeared, the recloser
+                remains closed and normal operation resumes.
+            </p>
+        </div>
+
+        <div class="theory-info-card">
+            <h5 class="text-danger">Unsuccessful Reclosing</h5>
+            <p>
+                If the fault persists, the protection
+                system trips again. Further attempts
+                depend on the programmed sequence.
+                After the final permitted trip, the
+                recloser remains open in lockout.
+            </p>
+        </div>
+
+    </div>
+
+
+    <h4>1.3. Types of Faults</h4>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Fault Type</th>
+                    <th>Characteristics</th>
+                    <th>Typical Examples</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Transient Fault</td>
+                    <td>
+                        Disappears naturally after
+                        interruption of the fault current.
+                    </td>
+                    <td>
+                        Lightning-induced flashover,
+                        temporary vegetation contact.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Semi-permanent Fault</td>
+                    <td>
+                        May be cleared after one or
+                        more interruption cycles.
+                    </td>
+                    <td>
+                        Foreign objects that may be
+                        removed by electrical arcing.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Permanent Fault</td>
+                    <td>
+                        Requires isolation or corrective
+                        action before normal operation
+                        can be restored.
+                    </td>
+                    <td>
+                        Broken conductors,
+                        damaged insulators,
+                        permanent short circuits.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <h4>1.4. Classification of Automatic Reclosing</h4>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Classification</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td rowspan="2">
+                        Number of reclosing attempts
+                    </td>
+                    <td>Single-shot AR</td>
+                    <td>
+                        One automatic reclosing attempt.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Multi-shot AR</td>
+                    <td>
+                        Multiple automatic reclosing attempts.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td rowspan="2">
+                        Number of phases
+                    </td>
+                    <td>Single-phase AR</td>
+                    <td>
+                        Individual operation of the faulted
+                        phase where supported by the equipment.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Three-phase AR</td>
+                    <td>
+                        Simultaneous tripping and
+                        reclosing of all three phases.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td rowspan="2">
+                        Reclosing delay
+                    </td>
+                    <td>Fast AR</td>
+                    <td>
+                        Reclosing after a short dead time.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Delayed AR</td>
+                    <td>
+                        Reclosing after an extended dead time.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <h4>1.5. Benefits and Limitations</h4>
+
+    <div class="theory-card-grid">
+
+        <div class="theory-info-card">
+
+            <h5 class="text-success">Benefits</h5>
+
+            <ul>
+                <li>Rapid restoration of power supply.</li>
+                <li>Reduced outage duration.</li>
+                <li>Improved distribution system reliability.</li>
+                <li>Reduced need for manual intervention.</li>
+                <li>Improved continuity of service.</li>
+            </ul>
+
+        </div>
+
+        <div class="theory-info-card">
+
+            <h5 class="text-danger">Limitations</h5>
+
+            <ul>
+                <li>Risk of reclosing onto permanent faults.</li>
+                <li>Additional electrical and mechanical stress.</li>
+                <li>Repeated temporary supply interruptions.</li>
+                <li>Possible protection coordination problems.</li>
+                <li>Requirement for appropriate blocking logic.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <h4>1.6. Application in the 24 kV Distribution Network</h4>
+
+    <p>
+        This project models a three-phase, multi-shot
+        automatic recloser on a radial 24 kV
+        distribution feeder, using the Schneider Electric
+        U-Series and ADVC controller as reference equipment.
+    </p>
+
+    <p>
+        The automatic recloser operates in coordination
+        with the upstream feeder protection relay and
+        downstream drop-out fuses.
+    </p>
+
+    <p>
+        The simulation will allow users to configure
+        protection characteristics, pickup currents,
+        reclosing delays, operating sequences, and
+        lockout conditions.
+    </p>
+
+    <div class="theory-note">
+
+        <strong>Important distinction:</strong>
+
+        Fast AR refers to a short reclosing delay,
+        whereas a fast protection curve determines
+        a short protection operating time.
+        These are separate parameters.
+
+    </div>
+
+
+    <div class="theory-reference">
+
+        <strong>References:</strong>
+
+        <ol>
+            <li>
+                Eaton, Fundamentals of Reclosers.
+                <a href="https://www.eaton.com/us/en-us/products/medium-voltage-power-distribution-control-systems/reclosers/reclosers--fundamentals-of-reclosers.html"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+            <li>
+                Schneider Electric,
+                Sepam Automatic Reclosing Function (ANSI 79).
+                <a href="https://www.se.com/ie/en/faqs/FA221284/"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+            <li>
+                Electrical Engineering Portal,
+                Auto-reclose schemes for re-energising
+                the line after a fault trip.
+                <a href="https://electrical-engineering-portal.com/auto-reclose-schemes"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+        </ol>
+
+    </div>
+
+</article><!-- TOPIC 1 -->
+<article id="theory-introduction"
+         class="theory-topic active">
+
+    <h3>1. Introduction to Automatic Reclosing</h3>
+
+    <h4>1.1. Definition and Purpose</h4>
+
+    <p>
+        Automatic Reclosing (AR), designated as ANSI
+        function 79, automatically restores a power
+        circuit following a protection trip when the
+        configured reclosing conditions are satisfied.
+    </p>
+
+    <p>
+        Overhead distribution lines are frequently
+        exposed to temporary faults caused by lightning,
+        vegetation, and external environmental conditions.
+        Many of these faults disappear after the
+        fault current is interrupted.
+    </p>
+
+    <div class="theory-note">
+        <strong>Main objective:</strong>
+        Restore power supply after temporary faults
+        and reduce unnecessary service interruptions.
+    </div>
+
+
+    <h4>1.2. Basic Operating Principle</h4>
+
+    <div class="theory-flow">
+
+        <div class="flow-step">
+            <strong>Normal Operation</strong>
+            <span>Recloser closed</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step fault-step">
+            <strong>Fault Detection</strong>
+            <span>Protection pickup</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Tripping</strong>
+            <span>Fault current interrupted</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Dead Time</strong>
+            <span>Wait before reclosing</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Reclosing</strong>
+            <span>Re-energize the feeder</span>
+        </div>
+
+    </div>
+
+    <div class="theory-card-grid">
+
+        <div class="theory-info-card">
+            <h5 class="text-success">Successful Reclosing</h5>
+            <p>
+                If the fault has disappeared, the recloser
+                remains closed and normal operation resumes.
+            </p>
+        </div>
+
+        <div class="theory-info-card">
+            <h5 class="text-danger">Unsuccessful Reclosing</h5>
+            <p>
+                If the fault persists, the protection
+                system trips again. Further attempts
+                depend on the programmed sequence.
+                After the final permitted trip, the
+                recloser remains open in lockout.
+            </p>
+        </div>
+
+    </div>
+
+
+    <h4>1.3. Types of Faults</h4>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Fault Type</th>
+                    <th>Characteristics</th>
+                    <th>Typical Examples</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Transient Fault</td>
+                    <td>
+                        Disappears naturally after
+                        interruption of the fault current.
+                    </td>
+                    <td>
+                        Lightning-induced flashover,
+                        temporary vegetation contact.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Semi-permanent Fault</td>
+                    <td>
+                        May be cleared after one or
+                        more interruption cycles.
+                    </td>
+                    <td>
+                        Foreign objects that may be
+                        removed by electrical arcing.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Permanent Fault</td>
+                    <td>
+                        Requires isolation or corrective
+                        action before normal operation
+                        can be restored.
+                    </td>
+                    <td>
+                        Broken conductors,
+                        damaged insulators,
+                        permanent short circuits.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <h4>1.4. Classification of Automatic Reclosing</h4>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Classification</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td rowspan="2">
+                        Number of reclosing attempts
+                    </td>
+                    <td>Single-shot AR</td>
+                    <td>
+                        One automatic reclosing attempt.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Multi-shot AR</td>
+                    <td>
+                        Multiple automatic reclosing attempts.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td rowspan="2">
+                        Number of phases
+                    </td>
+                    <td>Single-phase AR</td>
+                    <td>
+                        Individual operation of the faulted
+                        phase where supported by the equipment.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Three-phase AR</td>
+                    <td>
+                        Simultaneous tripping and
+                        reclosing of all three phases.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td rowspan="2">
+                        Reclosing delay
+                    </td>
+                    <td>Fast AR</td>
+                    <td>
+                        Reclosing after a short dead time.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Delayed AR</td>
+                    <td>
+                        Reclosing after an extended dead time.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <h4>1.5. Benefits and Limitations</h4>
+
+    <div class="theory-card-grid">
+
+        <div class="theory-info-card">
+
+            <h5 class="text-success">Benefits</h5>
+
+            <ul>
+                <li>Rapid restoration of power supply.</li>
+                <li>Reduced outage duration.</li>
+                <li>Improved distribution system reliability.</li>
+                <li>Reduced need for manual intervention.</li>
+                <li>Improved continuity of service.</li>
+            </ul>
+
+        </div>
+
+        <div class="theory-info-card">
+
+            <h5 class="text-danger">Limitations</h5>
+
+            <ul>
+                <li>Risk of reclosing onto permanent faults.</li>
+                <li>Additional electrical and mechanical stress.</li>
+                <li>Repeated temporary supply interruptions.</li>
+                <li>Possible protection coordination problems.</li>
+                <li>Requirement for appropriate blocking logic.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <h4>1.6. Application in the 24 kV Distribution Network</h4>
+
+    <p>
+        This project models a three-phase, multi-shot
+        automatic recloser on a radial 24 kV
+        distribution feeder, using the Schneider Electric
+        U-Series and ADVC controller as reference equipment.
+    </p>
+
+    <p>
+        The automatic recloser operates in coordination
+        with the upstream feeder protection relay and
+        downstream drop-out fuses.
+    </p>
+
+    <p>
+        The simulation will allow users to configure
+        protection characteristics, pickup currents,
+        reclosing delays, operating sequences, and
+        lockout conditions.
+    </p>
+
+    <div class="theory-note">
+
+        <strong>Important distinction:</strong>
+
+        Fast AR refers to a short reclosing delay,
+        whereas a fast protection curve determines
+        a short protection operating time.
+        These are separate parameters.
+
+    </div>
+
+
+    <div class="theory-reference">
+
+        <strong>References:</strong>
+
+        <ol>
+            <li>
+                Eaton, Fundamentals of Reclosers.
+                <a href="https://www.eaton.com/us/en-us/products/medium-voltage-power-distribution-control-systems/reclosers/reclosers--fundamentals-of-reclosers.html"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+            <li>
+                Schneider Electric,
+                Sepam Automatic Reclosing Function (ANSI 79).
+                <a href="https://www.se.com/ie/en/faqs/FA221284/"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+            <li>
+                Electrical Engineering Portal,
+                Auto-reclose schemes for re-energising
+                the line after a fault trip.
+                <a href="https://electrical-engineering-portal.com/auto-reclose-schemes"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+        </ol>
+
+    </div>
+
+</article>
+
+
+        <!-- TOPIC 2 -->
+<article id="theory-hardware"
+         class="theory-topic" hidden>
+
+    <h3>2. Recloser Hardware and Operating Principle</h3>
+
+    <h4>2.1. General Hardware Architecture</h4>
+
+    <p>
+        An automatic circuit recloser (ACR) combines
+        medium-voltage switching equipment with an
+        electronic protection and control system.
+    </p>
+
+    <p>
+        The Schneider Electric U-Series consists of
+        a three-phase outdoor switchgear unit and
+        an ADVC controller connected through a
+        dedicated control cable.
+    </p>
+
+    <div class="theory-card-grid">
+
+        <div class="theory-info-card">
+
+            <h5>Primary Switchgear</h5>
+
+            <ul>
+                <li>Three-phase vacuum interrupters.</li>
+                <li>Solid epoxy insulation.</li>
+                <li>Magnetic actuator.</li>
+                <li>Current transformers (CTs).</li>
+                <li>Capacitive voltage transformers (CVTs).</li>
+                <li>Mechanical position indication.</li>
+            </ul>
+
+        </div>
+
+        <div class="theory-info-card">
+
+            <h5>ADVC Controller</h5>
+
+            <ul>
+                <li>Measurement and signal processing.</li>
+                <li>Digital protection and control.</li>
+                <li>Automatic reclosing logic.</li>
+                <li>Auxiliary power supply and batteries.</li>
+                <li>Trip and close energy storage.</li>
+                <li>Operator and communication interfaces.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <h4>2.2. Main Hardware Components</h4>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Function</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Vacuum Interrupter</td>
+                    <td>
+                        Interrupts load and fault currents
+                        within the equipment ratings.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Magnetic Actuator</td>
+                    <td>
+                        Produces the mechanical movement
+                        required for opening and closing.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Solid Epoxy Insulation</td>
+                    <td>
+                        Provides electrical insulation
+                        for the primary components.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Current Transformer (CT)</td>
+                    <td>
+                        Measures current for protection,
+                        monitoring, and fault detection.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Capacitive Voltage Transformer (CVT)</td>
+                    <td>
+                        Provides voltage measurement
+                        signals to the controller.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>ADVC Controller</td>
+                    <td>
+                        Processes measurements and executes
+                        protection, control, and reclosing logic.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Control Cable</td>
+                    <td>
+                        Transfers measurement signals,
+                        control commands, and status information.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Battery</td>
+                    <td>
+                        Supports controller operation
+                        during auxiliary supply interruptions.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Trip and Close Capacitors</td>
+                    <td>
+                        Store energy required to operate
+                        the magnetic actuator.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Operator Interface</td>
+                    <td>
+                        Provides local monitoring,
+                        configuration, and control.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <h4>2.3. Vacuum Interruption Principle</h4>
+
+    <p>
+        A vacuum interrupter contains a fixed contact
+        and a moving contact inside a sealed vacuum envelope.
+        During normal operation, the contacts remain closed
+        and conduct the load current.
+    </p>
+
+    <figure class="theory-figure">
+
+        <img src="{{ url_for('static',
+                     filename='images/theory/vacuum-interrupter.svg') }}"
+             alt="Vacuum interrupter in closed and open positions">
+
+        <figcaption>
+            Figure 2.1. Simplified operating principle
+            of a vacuum interrupter.
+        </figcaption>
+
+    </figure>
+
+    <ol>
+
+        <li>
+            A trip command causes the moving contact
+            to separate from the fixed contact.
+        </li>
+
+        <li>
+            A metal-vapor arc forms between
+            the separating contacts.
+        </li>
+
+        <li>
+            The arc is normally extinguished
+            at a natural AC current zero.
+        </li>
+
+        <li>
+            Rapid dielectric recovery prevents
+            the arc from being re-established
+            across the contact gap.
+        </li>
+
+        <li>
+            The open interrupter isolates the
+            faulted circuit from its power source.
+        </li>
+
+    </ol>
+
+    <div class="theory-note">
+        <strong>U-Series technology:</strong>
+        Vacuum interruption is combined with solid
+        epoxy insulation. The selected switchgear
+        does not rely on SF6 gas or insulating oil
+        as its interruption medium.
+    </div>
+
+
+    <h4>2.4. Magnetic Actuator</h4>
+
+    <p>
+        The U-Series uses a magnetic operating mechanism
+        to open and close the three-phase switchgear.
+        Electrical energy stored in the controller
+        capacitors is delivered to the actuator as
+        a controlled pulse.
+    </p>
+
+    <p>
+        Magnetic latching maintains the closed position,
+        while spring-loaded push rods provide
+        the required contact pressure.
+    </p>
+
+    <div class="theory-flow">
+
+        <div class="flow-step">
+            <strong>ADVC Controller</strong>
+            <span>Trip or close command</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Storage Capacitors</strong>
+            <span>Electrical energy</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Magnetic Actuator</strong>
+            <span>Mechanical movement</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Vacuum Interrupters</strong>
+            <span>Opening or closing</span>
+        </div>
+
+    </div>
+
+
+    <h4>2.5. Functional Block Diagram</h4>
+
+    <figure class="theory-figure">
+
+        <img src="{{ url_for('static',
+                     filename='images/theory/recloser-block-diagram.svg') }}"
+             alt="Functional block diagram of switchgear and ADVC controller">
+
+        <figcaption>
+            Figure 2.2. Simplified functional architecture
+            of the automatic recloser system.
+        </figcaption>
+
+    </figure>
+
+    <p>
+        Current and voltage measurements are processed
+        by the ADVC controller. When an enabled protection
+        element meets its operating criteria, the controller
+        issues a trip command to the switching mechanism.
+    </p>
+
+    <p>
+        After interruption, the controller evaluates
+        the automatic reclosing conditions and issues
+        a closing command when permitted.
+    </p>
+
+
+    <h4>2.6. Hardware Representation in the Simulator</h4>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Physical Component</th>
+                    <th>Simulation Representation</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Vacuum Interrupters</td>
+                    <td>OPEN and CLOSED switching states.</td>
+                </tr>
+
+                <tr>
+                    <td>Magnetic Actuator</td>
+                    <td>Trip and close commands with operating delays.</td>
+                </tr>
+
+                <tr>
+                    <td>Current Transformers</td>
+                    <td>Calculated phase and residual currents.</td>
+                </tr>
+
+                <tr>
+                    <td>Voltage Sensors</td>
+                    <td>Calculated network voltage measurements.</td>
+                </tr>
+
+                <tr>
+                    <td>ADVC Controller</td>
+                    <td>Protection algorithms and reclosing state machine.</td>
+                </tr>
+
+                <tr>
+                    <td>Power Supply</td>
+                    <td>Controller availability and status conditions.</td>
+                </tr>
+
+                <tr>
+                    <td>Hardware Interlocks</td>
+                    <td>Configurable equipment readiness and blocking flags.</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="theory-note">
+
+        <strong>Modeling scope:</strong>
+
+        The simulator represents protection behavior,
+        switching states, measurement signals, and
+        control logic. Detailed mechanical motion,
+        thermal effects, and electromagnetic arc
+        phenomena are outside its scope.
+
+    </div>
+
+
+    <div class="theory-reference">
+
+        <strong>References:</strong>
+
+        <ol>
+
+            <li>
+                Schneider Electric,
+                PowerLogic ADVC Controller Operations Manual,
+                document PKR39809, PMSet U-Series Circuit Breaker.
+                <a href="https://productinfo.se.com/advc-operationsmanual/"
+                   target="_blank" rel="noopener noreferrer">
+                    View operations manual
+                </a>
+            </li>
+
+            <li>
+                Schneider Electric,
+                PMSet U-Series ACR Installation Manual,
+                document N00-809.
+                <a href="https://www.se.com/us/en/download/document/N00-809/"
+                   target="_blank" rel="noopener noreferrer">
+                    View installation manual
+                </a>
+            </li>
+
+            <li>
+                Schneider Electric,
+                PMSet U-Series Three-Phase Recloser Catalog,
+                document N00-805.
+                <a href="https://www.se.com/nl/en/download/document/N00-805/"
+                   target="_blank" rel="noopener noreferrer">
+                    View product catalog
+                </a>
+            </li>
+
+            <li>
+                Eaton,
+                Fundamentals of Vacuum Interrupter Technology.
+                <a href="https://www.eaton.com/us/en-us/products/electrical-circuit-protection/vacuum-interrupters/vacuum-interrupters---fundamentals-of-vacuum-interrupter-technol.html"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+        </ol>
+
+    </div>
+
+</article>
+
+
+        <!-- TOPIC 3 -->
+<article id="theory-schneider"
+         class="theory-topic" hidden>
+
+    <h3>3. Schneider U-Series and ADVC Controller</h3>
+
+
+    <h4>3.1. Reference Equipment Selection</h4>
+
+    <p>
+        The Schneider Electric PMSet U-Series U27
+        automatic circuit recloser is selected as
+        the commercial reference equipment for
+        this 24 kV distribution network simulator.
+    </p>
+
+    <p>
+        The equipment combines outdoor three-phase
+        vacuum switchgear with an ADVC digital
+        protection and control system.
+    </p>
+
+    <div class="equipment-rating-grid">
+
+        <div class="equipment-rating">
+            <span>Rated Voltage</span>
+            <strong>27 kV</strong>
+        </div>
+
+        <div class="equipment-rating">
+            <span>Rated Continuous Current</span>
+            <strong>630 A</strong>
+        </div>
+
+        <div class="equipment-rating">
+            <span>Rated Breaking Current</span>
+            <strong>12.5 kA</strong>
+        </div>
+
+    </div>
+
+
+    <h4>3.2. Technical Specifications</h4>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Specification</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Manufacturer</td>
+                    <td>Schneider Electric</td>
+                </tr>
+
+                <tr>
+                    <td>Product Series</td>
+                    <td>PMSet U-Series</td>
+                </tr>
+
+                <tr>
+                    <td>Selected Model</td>
+                    <td>U27</td>
+                </tr>
+
+                <tr>
+                    <td>Rated Voltage</td>
+                    <td>27 kV</td>
+                </tr>
+
+                <tr>
+                    <td>Rated Continuous Current</td>
+                    <td>630 A</td>
+                </tr>
+
+                <tr>
+                    <td>Rated Short-Circuit Breaking Current</td>
+                    <td>12.5 kA</td>
+                </tr>
+
+                <tr>
+                    <td>Number of Phases</td>
+                    <td>Three</td>
+                </tr>
+
+                <tr>
+                    <td>Interruption Medium</td>
+                    <td>Vacuum</td>
+                </tr>
+
+                <tr>
+                    <td>Insulation Technology</td>
+                    <td>Solid dielectric</td>
+                </tr>
+
+                <tr>
+                    <td>Operating Mechanism</td>
+                    <td>Magnetic actuator</td>
+                </tr>
+
+                <tr>
+                    <td>Installation Type</td>
+                    <td>Outdoor, pole-mounted</td>
+                </tr>
+
+                <tr>
+                    <td>Controller</td>
+                    <td>PowerLogic ADVC</td>
+                </tr>
+
+                <tr>
+                    <td>Selected Operator Interface</td>
+                    <td>flexVUE</td>
+                </tr>
+
+                <tr>
+                    <td>Configuration Software</td>
+                    <td>WSOS5</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="theory-note">
+
+        <strong>Equipment selection criteria:</strong>
+
+        The maximum system operating voltage,
+        continuous load current, and prospective
+        short-circuit current must remain within
+        the corresponding equipment ratings.
+        Insulation coordination and other installation
+        requirements must also be satisfied.
+
+    </div>
+
+    <p>
+        The rated continuous current is not the
+        protection pickup current. Similarly, the
+        rated breaking current is an equipment
+        capability, not the calculated fault current
+        of the distribution network.
+    </p>
+
+
+    <h4>3.3. ADVC Controller Functions</h4>
+
+    <p>
+        The ADVC controller integrates measurement,
+        protection, automatic reclosing, local and
+        remote control, and event recording.
+    </p>
+
+    <div class="theory-card-grid">
+
+        <div class="theory-info-card">
+
+            <h5>Measurement and Monitoring</h5>
+
+            <ul>
+                <li>Phase currents.</li>
+                <li>Earth or residual current.</li>
+                <li>Voltage measurements.</li>
+                <li>Switchgear position.</li>
+                <li>Controller and battery status.</li>
+            </ul>
+
+        </div>
+
+        <div class="theory-info-card">
+
+            <h5>Protection and Control</h5>
+
+            <ul>
+                <li>Phase overcurrent protection.</li>
+                <li>Earth fault protection.</li>
+                <li>Sensitive earth fault protection.</li>
+                <li>Automatic reclosing.</li>
+                <li>Protection blocking and lockout logic.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <h4>3.4. Selected Protection Functions</h4>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Function</th>
+                    <th>Designation</th>
+                    <th>Operating Principle</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Instantaneous Phase Overcurrent</td>
+                    <td>50P</td>
+                    <td>
+                        Operates when phase current
+                        exceeds a high-set threshold.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Time Phase Overcurrent</td>
+                    <td>51P</td>
+                    <td>
+                        Operates according to a
+                        configured time-current
+                        characteristic.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Instantaneous Earth Fault</td>
+                    <td>50N</td>
+                    <td>
+                        Detects high residual current
+                        associated with earth faults.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Time Earth Fault</td>
+                    <td>51N</td>
+                    <td>
+                        Operates according to a
+                        configured earth fault
+                        protection characteristic.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Sensitive Earth Fault</td>
+                    <td>SEF</td>
+                    <td>
+                        Detects low-magnitude earth
+                        fault currents using a
+                        sensitive pickup threshold.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Automatic Reclosing</td>
+                    <td>79</td>
+                    <td>
+                        Performs automatic reclosing
+                        after eligible protection trips.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>High Current Lockout</td>
+                    <td>HCL</td>
+                    <td>
+                        Prevents further automatic
+                        reclosing when the configured
+                        high-current and active-trip
+                        conditions are satisfied.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Hot Line Tag / Work Tag</td>
+                    <td>HLT</td>
+                    <td>
+                        Prevents automatic reclosing
+                        following a protection trip
+                        while Work Tag is applied.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Cold Load Pickup</td>
+                    <td>CLP</td>
+                    <td>
+                        Temporarily adjusts overcurrent
+                        pickup thresholds to accommodate
+                        increased load current after
+                        supply restoration.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="theory-note">
+
+        <strong>Function designation:</strong>
+
+        ANSI protection numbers are used in the
+        simulator for consistent identification.
+        The original ADVC interface may organize
+        these settings under different menu names.
+
+    </div>
+
+
+    <h4>3.5. flexVUE Operator Interface</h4>
+
+    <p>
+        The flexVUE operator interface provides
+        local access to switchgear status,
+        measurements, operator controls,
+        indications, and engineering settings.
+    </p>
+
+    <div class="theory-card-grid">
+
+        <div class="theory-info-card">
+
+            <h5>Operator Functions</h5>
+
+            <ul>
+                <li>Open and close control.</li>
+                <li>Local and remote control selection.</li>
+                <li>Automatic reclosing status.</li>
+                <li>Protection status.</li>
+                <li>Work Tag status.</li>
+            </ul>
+
+        </div>
+
+        <div class="theory-info-card">
+
+            <h5>Engineering Functions</h5>
+
+            <ul>
+                <li>Protection pickup settings.</li>
+                <li>Time-current characteristics.</li>
+                <li>Automatic reclosing sequences.</li>
+                <li>Protection control functions.</li>
+                <li>Measurement and event information.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <h4>3.6. WSOS5 Configuration Software</h4>
+
+    <p>
+        WSOS5 stands for Windows Switchgear Operating
+        System 5. It is a Schneider Electric software
+        package used for configuration, monitoring,
+        and control of compatible medium-voltage
+        switchgear and controllers.
+    </p>
+
+    <p>
+        The recloser configuration interface in
+        this project is inspired by the functional
+        organization of WSOS5.
+    </p>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Configuration Category</th>
+                    <th>Simulator Parameters</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Phase Protection</td>
+                    <td>
+                        Pickup currents, fast and slow
+                        curves, time multipliers,
+                        instantaneous elements.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Earth Fault Protection</td>
+                    <td>
+                        Earth fault pickup and
+                        operating characteristics.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Sensitive Earth Fault</td>
+                    <td>
+                        Sensitive pickup current
+                        and operating delay.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Automatic Reclosing</td>
+                    <td>
+                        Trips to lockout, reclosing
+                        delays, reclaim time, and
+                        protection curve sequence.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>AR Logic Matrix</td>
+                    <td>
+                        Protection initiation,
+                        reclosing permission,
+                        and lockout conditions.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Blocking and Interlocks</td>
+                    <td>
+                        High Current Lockout,
+                        Hot Line Tag, manual trip,
+                        remote trip, and simulated
+                        equipment interlocks.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Settings Management</td>
+                    <td>
+                        Apply, import, and export
+                        simulator configuration.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <h4>3.7. Integration with the Simulation Application</h4>
+
+    <div class="theory-flow">
+
+        <div class="flow-step">
+            <strong>Tab 3</strong>
+            <span>Network and fault currents</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Tab 5</strong>
+            <span>Recloser settings</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Tab 6</strong>
+            <span>Coordination assessment</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Tab 7</strong>
+            <span>Dynamic fault simulation</span>
+        </div>
+
+    </div>
+
+    <p>
+        The calculated network fault currents will
+        be evaluated against the configured protection
+        characteristics. The selected settings will
+        also determine the switching sequence and
+        event timing in the dynamic simulator.
+    </p>
+
+    <div class="theory-note">
+
+        <strong>Educational implementation:</strong>
+
+        This application is an independent simulator.
+        It is not an official Schneider Electric
+        software product. Simulator JSON files are
+        not intended to be compatible with WSOS5
+        or physical ADVC controllers.
+
+    </div>
+
+
+    <div class="theory-reference">
+
+        <strong>References:</strong>
+
+        <ol>
+
+            <li>
+                Schneider Electric,
+                PMSet U-Series Three-Phase Recloser Catalog,
+                N00-805-02.
+                <a href="https://www.se.com/in/en/download/document/N00-805/"
+                   target="_blank" rel="noopener noreferrer">
+                    View product catalog
+                </a>
+            </li>
+
+            <li>
+                Schneider Electric,
+                PowerLogic ADVC Controller Operations Manual,
+                PKR39809.
+                <a href="https://productinfo.se.com/advc-operationsmanual/"
+                   target="_blank" rel="noopener noreferrer">
+                    View operations manual
+                </a>
+            </li>
+
+            <li>
+                Schneider Electric,
+                WSOS5 Configuration Software.
+                <a href="https://www.se.com/uk/en/faqs/FA132865/"
+                   target="_blank" rel="noopener noreferrer">
+                    View software description
+                </a>
+            </li>
+
+            <li>
+                Schneider Electric,
+                WSOS5 Software and Compatible Controllers.
+                <a href="https://www.se.com/vn/vi/faqs/FA328870/"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical information
+                </a>
+            </li>
+
+        </ol>
+
+    </div>
+
+</article>
+
+
+        <!-- TOPIC 4 -->
+<article id="theory-sequence"
+         class="theory-topic" hidden>
+
+    <h3>4. Automatic Reclosing Sequence</h3>
+
+    <h4>4.1. Operating Sequence</h4>
+
+    <p>
+        An automatic reclosing sequence begins when
+        an eligible protection operation trips the
+        recloser. The controller waits for the configured
+        reclosing delay before attempting to restore
+        the circuit.
+    </p>
+
+    <div class="theory-flow">
+
+        <div class="flow-step fault-step">
+            <strong>Protection Trip</strong>
+            <span>Interrupt fault current</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Dead Time</strong>
+            <span>Recloser remains open</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Reclose</strong>
+            <span>Restore the circuit</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Fault Evaluation</strong>
+            <span>Monitor protection conditions</span>
+        </div>
+
+    </div>
+
+
+    <h4>4.2. Sequence Parameters</h4>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Trip Time</td>
+                    <td>
+                        Time required for the protection
+                        element to issue a trip command.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Dead Time</td>
+                    <td>
+                        Open interval between interruption
+                        and subsequent reclosing.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Reclose Time</td>
+                    <td>
+                        Configured delay before an
+                        automatic closing operation.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Reclaim Time</td>
+                    <td>
+                        Fault-free interval required
+                        to reset the reclosing sequence.
+                        ADVC refers to this setting
+                        as Sequence Reset Time.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Trips to Lockout</td>
+                    <td>
+                        Maximum number of trips in
+                        the configured operating sequence.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Lockout</td>
+                    <td>
+                        Open state in which further
+                        automatic reclosing is disabled.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <h4>4.3. Trips to Lockout and Reclosing Attempts</h4>
+
+    <p>
+        The ADVC controller supports configurable
+        trip limits from one to four operations.
+        Each additional permitted trip allows
+        one further automatic reclosing attempt,
+        provided that no blocking condition is active.
+    </p>
+
+    <div class="theory-formula">
+
+        <strong>
+            N<sub>reclose,max</sub>
+            =
+            N<sub>trips to lockout</sub> - 1
+        </strong>
+
+    </div>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Trips to Lockout</th>
+                    <th>Maximum Trips</th>
+                    <th>Maximum Reclosing Attempts</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>0</td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>2</td>
+                    <td>1</td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>3</td>
+                    <td>2</td>
+                </tr>
+
+                <tr>
+                    <td>4</td>
+                    <td>4</td>
+                    <td>3</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <h4>4.4. Successful Reclosing after a Transient Fault</h4>
+
+    <p>
+        If the fault disappears during the open interval,
+        the next automatic reclose restores normal
+        operation.
+    </p>
+
+    <p>
+        The sequence reset timer runs when the recloser
+        is closed and protection has not picked up.
+        Once the timer expires, the sequence counter
+        is reset.
+    </p>
+
+    <figure class="theory-figure">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 900 300"
+             role="img"
+             aria-label="Successful automatic reclosing sequence">
+
+            <rect width="900" height="300"
+                  rx="8" fill="#f8fafc"/>
+
+            <g font-family="Arial, sans-serif"
+               font-size="14" fill="#17324d">
+
+                <rect x="200" y="65" width="170" height="155"
+                      fill="#fef3c7"/>
+
+                <rect x="370" y="65" width="350" height="155"
+                      fill="#dcfce7"/>
+
+                <g stroke="#94a3b8"
+                   stroke-dasharray="5 5">
+                    <path d="M100 100 H860"/>
+                    <path d="M100 185 H860"/>
+                    <path d="M200 45 V240"/>
+                    <path d="M370 45 V240"/>
+                    <path d="M720 45 V240"/>
+                </g>
+
+                <text x="15" y="105">CLOSED</text>
+                <text x="15" y="190">OPEN</text>
+
+                <path d="M100 100 H200 V185 H370
+                         V100 H860"
+                      fill="none"
+                      stroke="#2563eb"
+                      stroke-width="4"/>
+
+                <text x="200" y="30"
+                      text-anchor="middle"
+                      font-weight="bold">
+                    Trip 1
+                </text>
+
+                <text x="370" y="30"
+                      text-anchor="middle"
+                      font-weight="bold">
+                    Reclose 1
+                </text>
+
+                <text x="720" y="30"
+                      text-anchor="middle"
+                      font-weight="bold">
+                    Sequence Reset
+                </text>
+
+                <text x="285" y="145"
+                      fill="#b45309"
+                      text-anchor="middle">
+                    Dead Time = 1 s
+                </text>
+
+                <text x="545" y="145"
+                      fill="#15803d"
+                      text-anchor="middle">
+                    Reclaim Time = 10 s
+                </text>
+
+                <text x="545" y="170"
+                      fill="#15803d"
+                      text-anchor="middle">
+                    Stable Operation
+                </text>
+
+                <path d="M100 240 H865
+                         l-8 -5 m8 5 l-8 5"
+                      stroke="#64748b"
+                      fill="none"/>
+
+                <text x="200" y="263"
+                      text-anchor="middle">0</text>
+
+                <text x="370" y="263"
+                      text-anchor="middle">1</text>
+
+                <text x="720" y="263"
+                      text-anchor="middle">11</text>
+
+                <text x="860" y="285"
+                      text-anchor="end">Time (s)</text>
+
+            </g>
+
+        </svg>
+
+        <figcaption>
+            Figure 4.1. Successful automatic reclosing
+            after a transient fault. Illustrative timing,
+            not drawn to scale.
+        </figcaption>
+
+    </figure>
+
+    <div class="theory-note">
+        If protection picks up again before the
+        reclaim interval expires, the reset timer
+        is cleared. A subsequent trip advances
+        the existing sequence.
+    </div>
+
+
+    <h4>4.5. Permanent Fault and Lockout</h4>
+
+    <p>
+        For a permanent fault, protection operates
+        again after each unsuccessful reclosing attempt.
+        The controller continues the permitted
+        sequence until the configured trip limit
+        or another lockout condition is reached.
+    </p>
+
+    <figure class="theory-figure">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 1000 320"
+             role="img"
+             aria-label="Four-trip automatic reclosing sequence ending in lockout">
+
+            <rect width="1000" height="320"
+                  rx="8" fill="#f8fafc"/>
+
+            <g font-family="Arial, sans-serif"
+               font-size="14" fill="#17324d">
+
+                <rect x="140" y="65" width="130" height="170"
+                      fill="#fef3c7"/>
+
+                <rect x="330" y="65" width="150" height="170"
+                      fill="#fef3c7"/>
+
+                <rect x="540" y="65" width="190" height="170"
+                      fill="#fef3c7"/>
+
+                <rect x="790" y="65" width="180" height="170"
+                      fill="#fee2e2"/>
+
+                <g stroke="#94a3b8"
+                   stroke-dasharray="5 5">
+
+                    <path d="M100 100 H970"/>
+                    <path d="M100 185 H970"/>
+
+                    <path d="M140 45 V250"/>
+                    <path d="M270 45 V250"/>
+                    <path d="M330 45 V250"/>
+                    <path d="M480 45 V250"/>
+                    <path d="M540 45 V250"/>
+                    <path d="M730 45 V250"/>
+                    <path d="M790 45 V250"/>
+
+                </g>
+
+                <text x="15" y="105">CLOSED</text>
+                <text x="15" y="190">OPEN</text>
+
+                <path d="M100 100 H140 V185
+                         H270 V100 H330 V185
+                         H480 V100 H540 V185
+                         H730 V100 H790 V185"
+                      stroke="#2563eb"
+                      stroke-width="4"
+                      fill="none"/>
+
+                <path d="M790 185 H970"
+                      stroke="#dc2626"
+                      stroke-width="4"
+                      fill="none"/>
+
+                <g text-anchor="middle"
+                   font-weight="bold">
+
+                    <text x="140" y="30">Trip 1</text>
+                    <text x="270" y="48">Close 1</text>
+                    <text x="330" y="30">Trip 2</text>
+                    <text x="480" y="48">Close 2</text>
+                    <text x="540" y="30">Trip 3</text>
+                    <text x="730" y="48">Close 3</text>
+                    <text x="790" y="30">Trip 4</text>
+
+                </g>
+
+                <g text-anchor="middle"
+                   fill="#b45309">
+
+                    <text x="205" y="145">
+                        Dead Time 1
+                    </text>
+
+                    <text x="405" y="145">
+                        Dead Time 2
+                    </text>
+
+                    <text x="635" y="145">
+                        Dead Time 3
+                    </text>
+
+                </g>
+
+                <text x="880" y="145"
+                      text-anchor="middle"
+                      fill="#dc2626"
+                      font-weight="bold">
+                    LOCKOUT
+                </text>
+
+                <path d="M100 250 H975
+                         l-8 -5 m8 5 l-8 5"
+                      stroke="#64748b"
+                      fill="none"/>
+
+                <g text-anchor="middle">
+
+                    <text x="140" y="273">0</text>
+                    <text x="270" y="273">1</text>
+                    <text x="330" y="273">1.2</text>
+                    <text x="480" y="273">3.2</text>
+                    <text x="540" y="273">3.6</text>
+                    <text x="730" y="273">6.6</text>
+                    <text x="790" y="273">7.1</text>
+
+                </g>
+
+                <text x="970" y="298"
+                      text-anchor="end">
+                    Time (s)
+                </text>
+
+            </g>
+
+        </svg>
+
+        <figcaption>
+            Figure 4.2. Permanent fault with four trips
+            and three automatic reclosing attempts.
+            Illustrative timing, not drawn to scale.
+        </figcaption>
+
+    </figure>
+
+
+    <h4>4.6. Fast and Slow Protection Sequence</h4>
+
+    <p>
+        Individual protection operations may use
+        different time-current characteristics.
+        An illustrative fuse-saving sequence
+        consists of two fast operations followed
+        by two slow operations.
+    </p>
+
+    <div class="ar-shot-grid">
+
+        <div class="ar-shot fast">
+            <span>Trip 1</span>
+            <strong>FAST</strong>
+            <span>Reclose 1</span>
+        </div>
+
+        <div class="ar-shot fast">
+            <span>Trip 2</span>
+            <strong>FAST</strong>
+            <span>Reclose 2</span>
+        </div>
+
+        <div class="ar-shot slow">
+            <span>Trip 3</span>
+            <strong>SLOW</strong>
+            <span>Reclose 3</span>
+        </div>
+
+        <div class="ar-shot slow">
+            <span>Trip 4</span>
+            <strong>SLOW</strong>
+            <span>Lockout</span>
+        </div>
+
+    </div>
+
+    <div class="theory-card-grid">
+
+        <div class="theory-info-card">
+
+            <h5>Fast Protection Operations</h5>
+
+            <ul>
+                <li>Rapid interruption of fault current.</li>
+
+                <li>
+                    Temporary fault clearance before
+                    downstream fuse melting, when
+                    correctly coordinated.
+                </li>
+            </ul>
+
+        </div>
+
+        <div class="theory-info-card">
+
+            <h5>Slow Protection Operations</h5>
+
+            <ul>
+                <li>Delayed fault interruption.</li>
+
+                <li>
+                    Allow downstream fuses to isolate
+                    permanent lateral faults, when
+                    correctly coordinated.
+                </li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <h4>4.7. Illustrative Sequence Settings</h4>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Example Setting</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Trips to Lockout</td>
+                    <td>4</td>
+                </tr>
+
+                <tr>
+                    <td>Protection Sequence</td>
+                    <td>Fast - Fast - Slow - Slow</td>
+                </tr>
+
+                <tr>
+                    <td>First Dead Time</td>
+                    <td>1 s</td>
+                </tr>
+
+                <tr>
+                    <td>Second Dead Time</td>
+                    <td>2 s</td>
+                </tr>
+
+                <tr>
+                    <td>Third Dead Time</td>
+                    <td>3 s</td>
+                </tr>
+
+                <tr>
+                    <td>Reclaim Time</td>
+                    <td>10 s</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="theory-note">
+
+        <strong>Setting limitations:</strong>
+
+        These values are selected for educational
+        illustration only. Final protection curves
+        and reclosing delays must be determined
+        from the network model, equipment constraints,
+        and protection coordination results.
+
+    </div>
+
+
+    <h4>4.8. Representation in the Simulator</h4>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>State</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>CLOSED</td>
+                    <td>
+                        Recloser closed and
+                        protection monitoring active.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>PROTECTION_TIMING</td>
+                    <td>
+                        Protection pickup detected;
+                        trip timer running.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>DEAD_TIME</td>
+                    <td>
+                        Recloser open;
+                        reclosing timer running.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>RECLAIM</td>
+                    <td>
+                        Recloser closed following
+                        automatic reclosing;
+                        reset timer running.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>LOCKOUT</td>
+                    <td>
+                        Recloser open;
+                        automatic reclosing disabled.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p>
+        The simulation will implement these states
+        through an event-driven state machine.
+        The configured protection characteristics
+        and reclosing timers will determine the
+        transition time between states.
+    </p>
+
+    <p>
+        A simplified common trip counter will be
+        used for the initial simulator implementation.
+        Additional protection-element-specific
+        sequences may be modeled separately.
+    </p>
+
+
+    <div class="theory-reference">
+
+        <strong>References:</strong>
+
+        <ol>
+
+            <li>
+                Schneider Electric,
+                PowerLogic ADVC Operations Manual,
+                Automatic Reclose Sequence.
+                <a href="https://productinfo.se.com/advc-operationsmanual/pkr39809_advc_operations-manual/English/BM_ADVC3%20Operations%20Manual_0000999204.xml/%24/TPC_ADVC3_OM_AutomaticRecloseSequenceCPT_0001012252"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+            <li>
+                Schneider Electric,
+                PowerLogic ADVC Operations Manual,
+                Sequence Reset Time.
+                <a href="https://productinfo.se.com/advc-operationsmanual/viewer?docidentity=SequenceResetTime-CEA05F45&amp;extension=xml&amp;lang=en&amp;manualidentity=ADVCControllerRange-ADF3137E"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+            <li>
+                Schneider Electric,
+                PowerLogic ADVC Operations Manual,
+                Trip Settings.
+                <a href="https://productinfo.se.com/advc-operationsmanual/pkr39809_advc_operations-manual/English/BM_ADVC3%20Operations%20Manual_0000999204.xml/%24/TPC_ADVC3_OM_TripSettingsCPT_0001012291"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+        </ol>
+
+    </div>
+
+</article>
+
+
+        <!-- TOPIC 5 -->
+<article id="theory-logic"
+         class="theory-topic" hidden>
+
+    <h3>5. AR Initiation and Blocking Logic</h3>
+
+
+    <h4>5.1. Initiation and Blocking Principles</h4>
+
+    <p>
+        Automatic reclosing initiation determines
+        whether a protection trip is eligible
+        to start or continue an automatic
+        reclosing sequence.
+    </p>
+
+    <p>
+        Blocking logic determines whether an
+        automatic closing operation must be
+        inhibited because of protection,
+        operational, or equipment conditions.
+    </p>
+
+    <div class="theory-card-grid">
+
+        <div class="theory-info-card">
+
+            <h5 class="text-success">AR Initiation</h5>
+
+            <ul>
+                <li>Eligible protection trip.</li>
+                <li>Automatic reclosing enabled.</li>
+                <li>Protection element permitted to initiate AR.</li>
+                <li>Remaining reclosing attempts available.</li>
+            </ul>
+
+        </div>
+
+        <div class="theory-info-card">
+
+            <h5 class="text-danger">AR Blocking</h5>
+
+            <ul>
+                <li>Automatic reclosing disabled.</li>
+                <li>High Current Lockout.</li>
+                <li>Hot Line Tag applied.</li>
+                <li>Manual or remote open command.</li>
+                <li>Equipment closing interlock.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div class="theory-note">
+        <strong>Fundamental principle:</strong>
+        Blocking automatic reclosing does not
+        necessarily disable protective tripping.
+        Protection and closing permission
+        are separate functions.
+    </div>
+
+
+    <h4>5.2. Protection Initiation Matrix</h4>
+
+    <p>
+        The simulator provides an element-based
+        initiation matrix to determine which
+        protection operations are permitted to
+        initiate automatic reclosing.
+    </p>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Trip Source</th>
+                    <th>Designation</th>
+                    <th>AR Initiation</th>
+                    <th>Proposed Initial Policy</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Instantaneous Phase Overcurrent</td>
+                    <td>50P</td>
+                    <td>Configurable</td>
+                    <td>
+                        <span class="logic-status logic-block">
+                            BLOCK
+                        </span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Time Phase Overcurrent</td>
+                    <td>51P</td>
+                    <td>Configurable</td>
+                    <td>
+                        <span class="logic-status logic-allow">
+                            INITIATE
+                        </span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Instantaneous Earth Fault</td>
+                    <td>50N</td>
+                    <td>Configurable</td>
+                    <td>
+                        <span class="logic-status logic-block">
+                            BLOCK
+                        </span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Time Earth Fault</td>
+                    <td>51N</td>
+                    <td>Configurable</td>
+                    <td>
+                        <span class="logic-status logic-allow">
+                            INITIATE
+                        </span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Sensitive Earth Fault</td>
+                    <td>SEF</td>
+                    <td>Configurable</td>
+                    <td>
+                        <span class="logic-status logic-block">
+                            BLOCK
+                        </span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Local Manual Trip</td>
+                    <td>Manual</td>
+                    <td>Not permitted</td>
+                    <td>
+                        <span class="logic-status logic-block">
+                            BLOCK
+                        </span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Remote Open Command</td>
+                    <td>SCADA</td>
+                    <td>Not permitted</td>
+                    <td>
+                        <span class="logic-status logic-block">
+                            BLOCK
+                        </span>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p>
+        If a protection trip is not eligible for
+        automatic reclosing, the device remains
+        open without initiating a reclose sequence.
+    </p>
+
+    <div class="theory-note">
+
+        <strong>Configuration policy:</strong>
+
+        The initial policies shown above are
+        proposed simulator settings rather than
+        manufacturer factory defaults.
+
+        Phase and earth overcurrent elements,
+        including instantaneous elements, may
+        participate in reclosing when permitted
+        by the selected protection philosophy.
+
+    </div>
+
+
+    <h4>5.3. High Current Lockout (HCL)</h4>
+
+    <p>
+        High Current Lockout limits repeated
+        energization of high-current faults.
+        It determines whether a pending reclose
+        operation must be cancelled after a
+        protection trip.
+    </p>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>HCL Enable</td>
+                    <td>
+                        Enables or disables the
+                        high-current lockout function.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Lockout Current</td>
+                    <td>
+                        Current threshold used to
+                        evaluate high-current trips.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Active Trip Number</td>
+                    <td>
+                        Earliest trip number at which
+                        HCL becomes effective.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="theory-formula">
+
+        <strong>
+            HCL =
+            Enabled
+            &and;
+            (I<sub>trip</sub> &gt; I<sub>HCL</sub>)
+            &and;
+            (N<sub>trip</sub> &ge; N<sub>active</sub>)
+        </strong>
+
+    </div>
+
+    <p>
+        The controller evaluates the measured
+        current associated with the most recent
+        protection trip, rather than the current
+        measured after the recloser has opened.
+    </p>
+
+    <p>
+        If the HCL conditions are satisfied,
+        the sequence terminates and the
+        recloser enters lockout.
+    </p>
+
+    <div class="theory-note">
+        <strong>Example:</strong>
+        If the lockout current is 3000 A and
+        the active trip number is 2, a measured
+        trip current of 4500 A on Trip 2
+        satisfies the HCL conditions.
+        Further automatic reclosing is inhibited.
+    </div>
+
+    <p>
+        A neutral-current lockout function may
+        also be implemented using the measured
+        earth fault current. Separate phase
+        and neutral thresholds can be represented
+        in an extended simulator model.
+    </p>
+
+
+    <h4>5.4. Hot Line Tag (HLT)</h4>
+
+    <p>
+        Hot Line Tag, also known as Work Tag
+        in the ADVC controller, inhibits closing
+        operations while the function is active.
+    </p>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Operation</th>
+                    <th>HLT OFF</th>
+                    <th>HLT ON</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Protection Trip</td>
+                    <td>Permitted</td>
+                    <td>Permitted</td>
+                </tr>
+
+                <tr>
+                    <td>Automatic Reclose</td>
+                    <td>Subject to AR logic</td>
+                    <td>
+                        <span class="logic-status logic-block">
+                            BLOCKED
+                        </span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Local Close Command</td>
+                    <td>Subject to closing conditions</td>
+                    <td>
+                        <span class="logic-status logic-block">
+                            BLOCKED
+                        </span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Remote Close Command</td>
+                    <td>Subject to closing conditions</td>
+                    <td>
+                        <span class="logic-status logic-block">
+                            BLOCKED
+                        </span>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p>
+        When a protection trip occurs with
+        Work Tag applied, the recloser goes
+        directly to lockout.
+    </p>
+
+    <div class="theory-note">
+        <strong>Safety limitation:</strong>
+        Hot Line Tag is a control function.
+        It does not replace approved electrical
+        safety procedures, isolation requirements,
+        grounding, or work authorization.
+    </div>
+
+
+    <h4>5.5. Manual and Remote Trip Commands</h4>
+
+    <p>
+        An intentional opening command from a
+        local operator or SCADA system is
+        distinguished from a protection trip.
+    </p>
+
+    <p>
+        In the simulator, an intentional opening
+        command cancels any pending automatic
+        reclosing operation and leaves the
+        recloser open.
+    </p>
+
+    <p>
+        Local and remote control selection
+        governs operator control permissions.
+        Remote mode alone does not disable
+        automatic protection or reclosing.
+    </p>
+
+    <div class="theory-flow">
+
+        <div class="flow-step">
+            <strong>Manual / SCADA Trip</strong>
+            <span>Intentional opening</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Recloser Open</strong>
+            <span>Interrupt supply</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step fault-step">
+            <strong>Cancel AR</strong>
+            <span>No automatic closing</span>
+        </div>
+
+    </div>
+
+
+    <h4>5.6. Hardware Interlocks</h4>
+
+    <p>
+        Closing commands must only be accepted
+        when the equipment is available and
+        the required closing conditions
+        have been satisfied.
+    </p>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Interlock</th>
+                    <th>Closing Permission</th>
+                    <th>Model Category</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Equipment Ready</td>
+                    <td>Permitted</td>
+                    <td>General readiness</td>
+                </tr>
+
+                <tr>
+                    <td>Insufficient Closing Energy</td>
+                    <td>Blocked</td>
+                    <td>Equipment readiness</td>
+                </tr>
+
+                <tr>
+                    <td>Controller Unavailable</td>
+                    <td>Blocked</td>
+                    <td>Controller status</td>
+                </tr>
+
+                <tr>
+                    <td>Mechanical Closing Interlock</td>
+                    <td>Blocked</td>
+                    <td>Equipment interlock</td>
+                </tr>
+
+                <tr>
+                    <td>Low SF6 Pressure</td>
+                    <td>Blocked</td>
+                    <td>Generic simulation</td>
+                </tr>
+
+                <tr>
+                    <td>Closing Spring Not Charged</td>
+                    <td>Blocked</td>
+                    <td>Generic simulation</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="theory-note">
+
+        <strong>Equipment-specific limitation:</strong>
+
+        The selected U27 uses vacuum interruption,
+        solid insulation, and magnetic actuation.
+
+        Low SF6 pressure and an uncharged closing
+        spring are generic switchgear interlock
+        scenarios included for educational
+        simulation, not physical features
+        of the selected U27.
+
+    </div>
+
+
+    <h4>5.7. Automatic Reclosing Permission Logic</h4>
+
+    <p>
+        A protection trip may initiate automatic
+        reclosing only if its source is eligible,
+        the AR function is enabled, and no
+        applicable lockout condition is present.
+    </p>
+
+    <div class="theory-formula">
+
+        <strong>
+            AR<sub>eligible</sub> =
+            P &and; A &and; E &and; &not;B
+            &and; (n &lt; N)
+        </strong>
+
+    </div>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Symbol</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>P</td>
+                    <td>Protection trip occurred</td>
+                </tr>
+                <tr>
+                    <td>A</td>
+                    <td>Automatic reclosing enabled</td>
+                </tr>
+                <tr>
+                    <td>E</td>
+                    <td>Trip source eligible for AR</td>
+                </tr>
+                <tr>
+                    <td>B</td>
+                    <td>Applicable AR blocking condition active</td>
+                </tr>
+                <tr>
+                    <td>n</td>
+                    <td>Current trip count</td>
+                </tr>
+                <tr>
+                    <td>N</td>
+                    <td>Configured trips to lockout</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <figure class="theory-figure">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 840 740"
+             role="img"
+             aria-label="Automatic reclosing decision flowchart">
+
+            <defs>
+                <marker id="logic-arrow"
+                        markerWidth="8"
+                        markerHeight="8"
+                        refX="7"
+                        refY="4"
+                        orient="auto">
+                    <path d="M0 0 L8 4 L0 8Z"
+                          fill="#64748b"/>
+                </marker>
+            </defs>
+
+            <rect width="840" height="740"
+                  rx="8" fill="#f8fafc"/>
+
+            <g font-family="Arial, sans-serif"
+               font-size="15"
+               text-anchor="middle"
+               fill="#17324d">
+
+                <!-- START -->
+
+                <rect x="120" y="20"
+                      width="360" height="48"
+                      rx="24"
+                      fill="#dbeafe"
+                      stroke="#2563eb"/>
+
+                <text x="300" y="49"
+                      font-weight="bold">
+                    Trip / Open Event
+                </text>
+
+
+                <!-- DECISION 1 -->
+
+                <path d="M300 90 L500 135
+                         L300 180 L100 135 Z"
+                      fill="#ffffff"
+                      stroke="#64748b"
+                      stroke-width="1.5"/>
+
+                <text x="300" y="140">
+                    Eligible protection trip?
+                </text>
+
+
+                <!-- DECISION 2 -->
+
+                <path d="M300 200 L500 245
+                         L300 290 L100 245 Z"
+                      fill="#ffffff"
+                      stroke="#64748b"
+                      stroke-width="1.5"/>
+
+                <text x="300" y="250">
+                    AR enabled and permitted?
+                </text>
+
+
+                <!-- DECISION 3 -->
+
+                <path d="M300 310 L500 355
+                         L300 400 L100 355 Z"
+                      fill="#ffffff"
+                      stroke="#64748b"
+                      stroke-width="1.5"/>
+
+                <text x="300" y="351">
+                    Trip limit reached
+                </text>
+
+                <text x="300" y="370">
+                    or HCL active?
+                </text>
+
+
+                <!-- DEAD TIME -->
+
+                <rect x="160" y="430"
+                      width="280" height="55"
+                      rx="6"
+                      fill="#fef3c7"
+                      stroke="#d97706"/>
+
+                <text x="300" y="451"
+                      font-weight="bold">
+                    DEAD TIME
+                </text>
+
+                <text x="300" y="473"
+                      font-size="13">
+                    Wait for configured delay
+                </text>
+
+
+                <!-- DECISION 4 -->
+
+                <path d="M300 510 L500 555
+                         L300 600 L100 555 Z"
+                      fill="#ffffff"
+                      stroke="#64748b"
+                      stroke-width="1.5"/>
+
+                <text x="300" y="551">
+                    Closing conditions
+                </text>
+
+                <text x="300" y="571">
+                    satisfied?
+                </text>
+
+
+                <!-- RECLOSE -->
+
+                <rect x="140" y="635"
+                      width="320" height="65"
+                      rx="7"
+                      fill="#dcfce7"
+                      stroke="#16a34a"/>
+
+                <text x="300" y="660"
+                      fill="#15803d"
+                      font-weight="bold">
+                    AUTOMATIC RECLOSE
+                </text>
+
+                <text x="300" y="681"
+                      font-size="13">
+                    Resume protection monitoring
+                </text>
+
+
+                <!-- LOCKOUT -->
+
+                <rect x="610" y="315"
+                      width="200" height="80"
+                      rx="6"
+                      fill="#fee2e2"
+                      stroke="#dc2626"/>
+
+                <text x="710" y="347"
+                      fill="#b91c1c"
+                      font-weight="bold">
+                    LOCKOUT
+                </text>
+
+                <text x="710" y="370"
+                      font-size="13">
+                    No automatic closing
+                </text>
+
+            </g>
+
+
+            <!-- CONNECTIONS -->
+
+            <g fill="none"
+               stroke="#64748b"
+               stroke-width="1.8"
+               marker-end="url(#logic-arrow)">
+
+                <path d="M300 68 V88"/>
+                <path d="M300 180 V198"/>
+                <path d="M300 290 V308"/>
+                <path d="M300 400 V428"/>
+                <path d="M300 485 V508"/>
+                <path d="M300 600 V633"/>
+
+                <path d="M500 135 H710 V313"/>
+                <path d="M500 245 H710 V313"/>
+                <path d="M500 355 H608"/>
+                <path d="M500 555 H710 V397"/>
+
+            </g>
+
+
+            <!-- DECISION LABELS -->
+
+            <g font-family="Arial, sans-serif"
+               font-size="13"
+               font-weight="bold">
+
+                <text x="312" y="194"
+                      fill="#15803d">YES</text>
+
+                <text x="312" y="304"
+                      fill="#15803d">YES</text>
+
+                <text x="312" y="419"
+                      fill="#15803d">NO</text>
+
+                <text x="312" y="624"
+                      fill="#15803d">YES</text>
+
+                <text x="530" y="125"
+                      fill="#dc2626">NO</text>
+
+                <text x="530" y="235"
+                      fill="#dc2626">NO</text>
+
+                <text x="540" y="345"
+                      fill="#dc2626">YES</text>
+
+                <text x="530" y="545"
+                      fill="#dc2626">NO</text>
+
+            </g>
+
+        </svg>
+
+        <figcaption>
+            Figure 5.1. Simplified automatic reclosing
+            initiation and blocking logic implemented
+            in the educational simulator.
+        </figcaption>
+
+    </figure>
+
+    <p>
+        Closing permission must be continuously
+        supervised during the dead time and
+        evaluated again before issuing the
+        automatic closing command.
+    </p>
+
+    <p>
+        The closing command is inhibited if
+        Hot Line Tag, an intentional opening
+        command, or an applicable hardware
+        interlock becomes active.
+    </p>
+
+
+    <h4>5.8. Logic Priority and Event Recording</h4>
+
+    <p>
+        The following priority order is proposed
+        for resolving automatic reclosing
+        decisions in the simulator.
+    </p>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Priority</th>
+                    <th>Condition</th>
+                    <th>Simulation Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>1</td>
+                    <td>Hot Line Tag / Closing Interlock</td>
+                    <td>Inhibit closing commands.</td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>Manual or SCADA Open Command</td>
+                    <td>Cancel pending automatic reclose.</td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>AR Disabled / Ineligible Trip Source</td>
+                    <td>Do not initiate automatic reclosing.</td>
+                </tr>
+
+                <tr>
+                    <td>4</td>
+                    <td>High Current Lockout</td>
+                    <td>Terminate the reclosing sequence.</td>
+                </tr>
+
+                <tr>
+                    <td>5</td>
+                    <td>Trips to Lockout Reached</td>
+                    <td>Enter lockout.</td>
+                </tr>
+
+                <tr>
+                    <td>6</td>
+                    <td>All AR Conditions Satisfied</td>
+                    <td>Execute configured reclose sequence.</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p>
+        The event logger records the trip source,
+        measured current, trip number, blocking
+        reason, and resulting switching state.
+    </p>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Time (ms)</th>
+                    <th>Event</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>0</td>
+                    <td>51P Protection Pickup</td>
+                    <td>CLOSED</td>
+                </tr>
+
+                <tr>
+                    <td>150</td>
+                    <td>Protection Trip 2</td>
+                    <td>OPEN</td>
+                </tr>
+
+                <tr>
+                    <td>150</td>
+                    <td>HCL Condition Satisfied</td>
+                    <td>OPEN</td>
+                </tr>
+
+                <tr>
+                    <td>150</td>
+                    <td>Automatic Reclose Inhibited</td>
+                    <td>LOCKOUT</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p>
+        The event times above illustrate a simplified
+        logical sequence and do not represent
+        measured equipment performance.
+    </p>
+
+    <div class="theory-note">
+
+        <strong>Simulator scope:</strong>
+
+        The initiation matrix and priority order
+        are educational modeling decisions.
+        A common trip counter is initially used.
+
+        Actual ADVC controllers support additional
+        protection modes, element-specific trip limits,
+        conditional reclosing, and firmware-dependent
+        functionality.
+
+        The simulator uses immediate lockout when
+        a required closing permission is denied,
+        rather than implementing every manufacturer
+        timeout or recovery mechanism.
+
+    </div>
+
+
+    <div class="theory-reference">
+
+        <strong>References:</strong>
+
+        <ol>
+
+            <li>
+                Schneider Electric,
+                PowerLogic ADVC Operations Manual,
+                High Current Lockout.
+                <a href="https://productinfo.se.com/advc-operationsmanual/pkr39809_advc_operations-manual/English/BM_ADVC3%20Operations%20Manual_0000999204.xml/%24/TPC_ADVC3_OM_HighCurrentLockoutHCLCPT_0001030422"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+            <li>
+                Schneider Electric,
+                PowerLogic ADVC Operations Manual,
+                Work Tag / Hot Line Tag.
+                <a href="https://productinfo.se.com/advc-operationsmanual/pkr39809_advc_operations-manual/English/BM_ADVC3%20Operations%20Manual_0000999204.xml/%24/TPC_ADVC3_OM_WorkTag_HotLineTagCPT_0001003915"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+            <li>
+                Schneider Electric,
+                PowerLogic ADVC Operations Manual,
+                Basic Current Protection Elements.
+                <a href="https://productinfo.se.com/advc-operationsmanual/pkr39809_advc_operations-manual/English/BM_ADVC3%20Operations%20Manual_0000999204.xml/%24/TPC_ADVC3_OM_BasicCurrentProtectionElementsCPT_0001012295"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+            <li>
+                Schneider Electric,
+                PowerLogic ADVC Operations Manual,
+                Trip Settings.
+                <a href="https://productinfo.se.com/advc-operationsmanual/pkr39809_advc_operations-manual/English/BM_ADVC3%20Operations%20Manual_0000999204.xml/%24/TPC_ADVC3_OM_TripSettingsCPT_0001012291"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+            <li>
+                Schneider Electric,
+                PowerLogic ADVC Operations Manual,
+                Remote Mode.
+                <a href="https://productinfo.se.com/advc-operationsmanual/pkr39809_advc_operations-manual/English/BM_ADVC3%20Operations%20Manual_0000999204.xml/%24/TPC_ADVC3_OM_RemoteModeCPT_0001003896"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+        </ol>
+
+    </div>
+
+</article>
+
+
+        <!-- ========================================
+     TOPIC 6 - THREE-LEVEL COORDINATION
+     ======================================== -->
+
+<article id="theory-coordination"
+         class="theory-topic" hidden>
+
+    <h3>6. Three-Level Protection Coordination</h3>
+
+    <h4>6.1. Protection Coordination Objectives</h4>
+
+    <p>
+        Protection coordination ensures that faults are
+        cleared by the appropriate protective device
+        while maintaining power supply to healthy
+        sections of the distribution network.
+    </p>
+
+    <div class="theory-card-grid">
+
+        <div class="theory-info-card">
+            <h5>Protection Requirements</h5>
+            <ul>
+                <li>Selectivity: isolate the smallest faulted section.</li>
+                <li>Sensitivity: detect faults within the protected zone.</li>
+                <li>Speed: minimize fault duration and equipment damage.</li>
+                <li>Reliability: operate correctly when required.</li>
+            </ul>
+        </div>
+
+        <div class="theory-info-card">
+            <h5>Coordination Objectives</h5>
+            <ul>
+                <li>Restore supply after transient faults.</li>
+                <li>Isolate permanent faults selectively.</li>
+                <li>Minimize unnecessary upstream trips.</li>
+                <li>Provide backup protection.</li>
+            </ul>
+        </div>
+
+    </div>
+
+
+    <h4>6.2. Three-Level Protection Architecture</h4>
+
+    <figure class="theory-figure">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 1000 440"
+             role="img"
+             aria-label="Three-level protection diagram of a radial distribution feeder">
+
+            <rect width="1000" height="440"
+                  rx="8" fill="#f8fafc"/>
+
+            <g stroke="#334155" stroke-width="2.5"
+               fill="none">
+
+                <!-- Source -->
+                <circle cx="55" cy="125" r="23"/>
+                <path d="M40 125 q7 -14 15 0 t15 0"/>
+                <path d="M78 125 H115"/>
+
+                <!-- Power transformer -->
+                <circle cx="140" cy="125" r="25"/>
+                <circle cx="175" cy="125" r="25"/>
+                <path d="M200 125 H255"/>
+
+                <!-- Feeder circuit breaker -->
+                <rect x="255" y="105"
+                      width="60" height="40" rx="4"/>
+                <path d="M315 125 H515"/>
+
+                <!-- Recloser -->
+                <rect x="515" y="105"
+                      width="60" height="40" rx="4"/>
+                <path d="M575 125 H950"/>
+
+                <!-- Feeder relay -->
+                <rect x="225" y="25"
+                      width="120" height="45" rx="5"/>
+                <path d="M285 70 V105"
+                      stroke-dasharray="5 4"/>
+
+                <!-- Lateral and fuse -->
+                <path d="M760 125 V220"/>
+                <rect x="748" y="220"
+                      width="24" height="48" rx="2"/>
+                <path d="M748 268 L772 220"/>
+                <path d="M760 268 V320"/>
+
+                <!-- Distribution transformer -->
+                <circle cx="760" cy="340" r="20"/>
+                <circle cx="760" cy="370" r="20"/>
+                <path d="M760 390 V410 M735 410 H785"/>
+
+            </g>
+
+            <circle cx="760" cy="125" r="4"
+                    fill="#334155"/>
+
+            <g font-family="Arial, sans-serif"
+               font-size="14" fill="#17324d">
+
+                <text x="55" y="87"
+                      text-anchor="middle">110 kV</text>
+
+                <text x="157" y="87"
+                      text-anchor="middle">110/24 kV</text>
+
+                <text x="285" y="53"
+                      text-anchor="middle"
+                      font-weight="bold">50/51 Relay</text>
+
+                <text x="285" y="130"
+                      text-anchor="middle"
+                      font-weight="bold">CB</text>
+
+                <text x="545" y="88"
+                      text-anchor="middle"
+                      font-weight="bold">Recloser</text>
+
+                <text x="545" y="130"
+                      text-anchor="middle"
+                      font-weight="bold">AR</text>
+
+                <text x="950" y="105"
+                      text-anchor="end">24 kV Feeder</text>
+
+                <text x="790" y="249"
+                      font-weight="bold">FCO</text>
+
+                <text x="800" y="345">Distribution</text>
+                <text x="800" y="365">Transformer</text>
+
+                <text x="760" y="430"
+                      text-anchor="middle">Load</text>
+
+            </g>
+
+            <!-- Protection zones -->
+
+            <path d="M255 175 H950"
+                  stroke="#2563eb" stroke-width="4"/>
+
+            <text x="285" y="195"
+                  font-family="Arial" font-size="13"
+                  fill="#2563eb">
+                Level 1 - Feeder protection
+            </text>
+
+            <path d="M575 205 H950"
+                  stroke="#d97706" stroke-width="4"/>
+
+            <text x="590" y="225"
+                  font-family="Arial" font-size="13"
+                  fill="#d97706">
+                Level 2 - Recloser
+            </text>
+
+            <path d="M725 270 V400"
+                  stroke="#16a34a" stroke-width="4"/>
+
+            <text x="710" y="355"
+                  text-anchor="end"
+                  font-family="Arial" font-size="13"
+                  fill="#16a34a">
+                Level 3 - FCO
+            </text>
+
+            <!-- Representative fault locations -->
+
+            <g fill="#dc2626"
+               font-family="Arial"
+               font-size="15" font-weight="bold">
+
+                <path d="M425 99 l-12 23 h12
+                         l-8 23 l26 -31 h-13 l8 -15Z"/>
+                <text x="428" y="85"
+                      text-anchor="middle">F1</text>
+
+                <path d="M675 99 l-12 23 h12
+                         l-8 23 l26 -31 h-13 l8 -15Z"/>
+                <text x="678" y="85"
+                      text-anchor="middle">F2</text>
+
+                <path d="M760 282 l-12 20 h12
+                         l-8 20 l26 -28 h-13 l8 -12Z"/>
+                <text x="795" y="305">F3</text>
+
+            </g>
+
+        </svg>
+
+        <figcaption>
+            Figure 6.1. Three-level protection architecture
+            and representative fault locations in a radial
+            distribution network.
+        </figcaption>
+
+    </figure>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Protection Level</th>
+                    <th>Device</th>
+                    <th>Responsibility</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Level 1</td>
+                    <td>Feeder Relay and Circuit Breaker</td>
+                    <td>
+                        Feeder protection and backup
+                        protection for downstream devices.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Level 2</td>
+                    <td>Automatic Recloser</td>
+                    <td>
+                        Main feeder sectional protection,
+                        automatic reclosing and downstream backup.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Level 3</td>
+                    <td>Fuse Cutout (FCO)</td>
+                    <td>
+                        Protection of distribution laterals
+                        and distribution transformers.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <h4>6.3. Primary and Backup Protection</h4>
+
+    <p>
+        Primary protection is responsible for clearing
+        faults within its intended protection zone.
+        Backup protection operates when the primary
+        device fails to clear the fault as expected.
+    </p>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Fault Location</th>
+                    <th>Primary Response</th>
+                    <th>Backup Protection</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>F1: Upstream of Recloser</td>
+                    <td>Feeder Relay and CB</td>
+                    <td>Upstream substation protection</td>
+                </tr>
+
+                <tr>
+                    <td>F2: Downstream Main Feeder</td>
+                    <td>Recloser</td>
+                    <td>Feeder Relay and CB</td>
+                </tr>
+
+                <tr>
+                    <td>F3: Downstream of FCO</td>
+                    <td>
+                        Recloser fast operation for
+                        fuse saving; FCO for persistent faults.
+                    </td>
+                    <td>
+                        Recloser delayed protection,
+                        followed by upstream backup.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <h4>6.4. Fuse-Saving Philosophy</h4>
+
+    <p>
+        Fuse saving uses a fast recloser operation
+        to interrupt a temporary downstream fault
+        before the fuse element melts.
+    </p>
+
+    <div class="theory-flow">
+
+        <div class="flow-step fault-step">
+            <strong>Temporary Fault</strong>
+            <span>Downstream of FCO</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Fast Trip</strong>
+            <span>Recloser opens first</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Dead Time</strong>
+            <span>Fault clears</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step success-step">
+            <strong>Successful Reclose</strong>
+            <span>Fuse remains intact</span>
+        </div>
+
+    </div>
+
+    <p>
+        Successful fuse saving requires the recloser
+        clearing time to remain sufficiently below
+        the fuse minimum melting characteristic
+        over the applicable fault current range.
+    </p>
+
+
+    <h4>6.5. Fuse-Blowing Philosophy</h4>
+
+    <p>
+        Fuse blowing prioritizes the isolation
+        of a faulted lateral by its local fuse
+        before the upstream recloser trips.
+    </p>
+
+    <div class="theory-flow">
+
+        <div class="flow-step fault-step">
+            <strong>Persistent Fault</strong>
+            <span>Fault remains after reclose</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Slow Protection</strong>
+            <span>Recloser timing</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step fault-step">
+            <strong>FCO Clears Fault</strong>
+            <span>Faulted branch isolated</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step success-step">
+            <strong>Healthy Feeder</strong>
+            <span>Recloser remains closed</span>
+        </div>
+
+    </div>
+
+    <p>
+        In a combined fast-slow scheme, the delayed
+        recloser characteristic allows the fuse
+        to clear persistent lateral faults before
+        the delayed protection issues a trip command.
+    </p>
+
+
+    <h4>6.6. Expected Fault Scenarios</h4>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Expected Operation</th>
+                    <th>Expected Final State</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Upstream fault</td>
+                    <td>Feeder relay trips the circuit breaker.</td>
+                    <td>Feeder CB open.</td>
+                </tr>
+
+                <tr>
+                    <td>Transient main feeder fault</td>
+                    <td>Recloser trips and successfully recloses.</td>
+                    <td>Recloser closed.</td>
+                </tr>
+
+                <tr>
+                    <td>Permanent main feeder fault</td>
+                    <td>Recloser performs its permitted sequence.</td>
+                    <td>Recloser lockout.</td>
+                </tr>
+
+                <tr>
+                    <td>Transient lateral fault</td>
+                    <td>Fast operation saves the fuse if coordinated.</td>
+                    <td>Recloser closed; fuse intact.</td>
+                </tr>
+
+                <tr>
+                    <td>Permanent lateral fault</td>
+                    <td>
+                        Fuse clears the fault during the
+                        coordinated delayed operation.
+                    </td>
+                    <td>Recloser closed; fuse open.</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="theory-note">
+
+        <strong>Coordination requirement:</strong>
+
+        These are target outcomes, not guaranteed
+        results. The actual simulated operation
+        depends on fault current, protection settings,
+        fuse characteristics, reclosing logic,
+        and device operating times.
+
+    </div>
+
+
+    <div class="theory-reference">
+
+        <strong>References:</strong>
+
+        <ol>
+
+            <li>
+                Eaton, Recloser General Ratings Information,
+                Catalog CA280002EN.
+                <a href="https://www.eaton.com/content/dam/eaton/products/medium-voltage-power-distribution-control-systems/reclosers/recloser-general-ratings-information-catalog-ca280002en.pdf"
+                   target="_blank" rel="noopener noreferrer">
+                    View catalog
+                </a>
+            </li>
+
+            <li>
+                Eaton, Coordination of Fuse Links
+                with Oil Circuit Reclosers, TD132010EN.
+                <a href="https://www.eaton.com/content/dam/eaton/products/medium-voltage-power-distribution-control-systems/reclosers/oil-circuit-recloser-and-fuse-link-coordination-information-td132010en.pdf"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+        </ol>
+
+    </div>
+
+</article>
+
+
+<!-- ========================================
+     TOPIC 7 - TIME-CURRENT CHARACTERISTICS
+     ======================================== -->
+
+<article id="theory-tcc"
+         class="theory-topic" hidden>
+
+    <h3>7. Time-Current Characteristics and Selectivity</h3>
+
+
+    <h4>7.1. Time-Current Characteristics</h4>
+
+    <p>
+        A time-current characteristic (TCC) describes
+        the relationship between the current measured
+        by a protective device and its operating time.
+    </p>
+
+    <p>
+        Time-current characteristics are commonly
+        displayed on logarithmic current and time axes
+        to compare protective devices over a wide
+        operating range.
+    </p>
+
+
+    <h4>7.2. IEC Inverse-Time Characteristics</h4>
+
+    <p>
+        IEC inverse-time overcurrent protection
+        characteristics can be represented using
+        the following idealized equation:
+    </p>
+
+    <div class="theory-formula">
+
+        <strong>
+            t<sub>op</sub> =
+            TMS &times; k /
+            (M<sup>&alpha;</sup> - 1)
+        </strong>
+
+        <br>
+
+        <strong>
+            M = I / I<sub>pickup</sub>
+        </strong>
+
+    </div>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Symbol</th>
+                    <th>Description</th>
+                    <th>Unit</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>t<sub>op</sub></td>
+                    <td>Protection operating time</td>
+                    <td>s</td>
+                </tr>
+
+                <tr>
+                    <td>TMS</td>
+                    <td>Time Multiplier Setting</td>
+                    <td>Dimensionless</td>
+                </tr>
+
+                <tr>
+                    <td>I</td>
+                    <td>Measured current</td>
+                    <td>A</td>
+                </tr>
+
+                <tr>
+                    <td>I<sub>pickup</sub></td>
+                    <td>Protection pickup current</td>
+                    <td>A</td>
+                </tr>
+
+                <tr>
+                    <td>M</td>
+                    <td>Current multiple</td>
+                    <td>Dimensionless</td>
+                </tr>
+
+                <tr>
+                    <td>k, &alpha;</td>
+                    <td>Curve constants</td>
+                    <td>Curve dependent</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>IEC Characteristic</th>
+                    <th>Designation</th>
+                    <th>k</th>
+                    <th>&alpha;</th>
+                    <th>Equation</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Standard Inverse</td>
+                    <td>SI</td>
+                    <td>0.14</td>
+                    <td>0.02</td>
+                    <td>
+                        0.14 TMS /
+                        (M<sup>0.02</sup> - 1)
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Very Inverse</td>
+                    <td>VI</td>
+                    <td>13.5</td>
+                    <td>1</td>
+                    <td>13.5 TMS / (M - 1)</td>
+                </tr>
+
+                <tr>
+                    <td>Extremely Inverse</td>
+                    <td>EI</td>
+                    <td>80</td>
+                    <td>2</td>
+                    <td>
+                        80 TMS /
+                        (M<sup>2</sup> - 1)
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="theory-note">
+
+        <strong>Operating condition:</strong>
+
+        The inverse-time equation applies when
+        I &gt; I<sub>pickup</sub>.
+        In the simplified model, no new overcurrent
+        operation is initiated when the current
+        does not exceed the pickup threshold.
+
+    </div>
+
+
+    <h4>7.3. Definite-Time and Instantaneous Protection</h4>
+
+    <div class="theory-card-grid">
+
+        <div class="theory-info-card">
+
+            <h5>Definite Time (DT)</h5>
+
+            <p>
+                The protection operates after a
+                specified fixed delay when the
+                pickup condition remains satisfied.
+            </p>
+
+            <div class="theory-formula">
+                t<sub>op</sub> = t<sub>set</sub>
+            </div>
+
+        </div>
+
+        <div class="theory-info-card">
+
+            <h5>Instantaneous Overcurrent (50)</h5>
+
+            <p>
+                The protection operates when a
+                high-set current threshold is
+                exceeded, without intentional delay.
+                Physical detection and interruption
+                times remain finite.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <h4>7.4. Protection Calculation Example</h4>
+
+    <p>
+        Consider an overcurrent protection element
+        with a pickup current of 200 A, a fault
+        current of 1000 A, and a TMS of 0.1.
+    </p>
+
+    <div class="theory-formula">
+
+        M = 1000 / 200 = 5
+
+    </div>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Characteristic</th>
+                    <th>Operating Time (s)</th>
+                    <th>Operating Time (ms)</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Standard Inverse</td>
+                    <td>0.428</td>
+                    <td>428.0</td>
+                </tr>
+
+                <tr>
+                    <td>Very Inverse</td>
+                    <td>0.338</td>
+                    <td>337.5</td>
+                </tr>
+
+                <tr>
+                    <td>Extremely Inverse</td>
+                    <td>0.333</td>
+                    <td>333.3</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p>
+        These values represent idealized protection
+        operating times and do not include additional
+        circuit breaker interruption time.
+    </p>
+
+
+    <h4>7.5. Fuse Time-Current Characteristics</h4>
+
+    <p>
+        Fuse protection is represented by two
+        time-current characteristics that define
+        its melting and clearing behavior.
+    </p>
+
+    <div class="theory-card-grid">
+
+        <div class="theory-info-card">
+
+            <h5>Minimum Melting Time</h5>
+
+            <p>
+                Represents the minimum time
+                required for the fuse element
+                to begin melting at a specified
+                current under reference conditions.
+            </p>
+
+        </div>
+
+        <div class="theory-info-card">
+
+            <h5>Total Clearing Time</h5>
+
+            <p>
+                Represents the total interruption
+                time, including fuse melting and
+                subsequent arc extinction.
+                The upper clearing characteristic
+                is used for conservative coordination.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <h4>7.6. Time-Current Coordination Diagram</h4>
+
+    <figure class="theory-figure">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 900 480"
+             role="img"
+             aria-label="Illustrative log-log time-current coordination diagram">
+
+            <rect width="900" height="480"
+                  rx="8" fill="#f8fafc"/>
+
+            <!-- Logarithmic grid -->
+
+            <g stroke="#cbd5e1" stroke-width="1">
+
+                <path d="M100 40 V380"/>
+                <path d="M460 40 V380"/>
+                <path d="M820 40 V380"/>
+
+                <path d="M208 40 V380"/>
+                <path d="M272 40 V380"/>
+                <path d="M352 40 V380"/>
+                <path d="M568 40 V380"/>
+                <path d="M632 40 V380"/>
+                <path d="M712 40 V380"/>
+
+                <path d="M100 40 H820"/>
+                <path d="M100 125 H820"/>
+                <path d="M100 210 H820"/>
+                <path d="M100 295 H820"/>
+                <path d="M100 380 H820"/>
+
+            </g>
+
+            <path d="M100 40 V380 H820"
+                  stroke="#334155"
+                  stroke-width="2" fill="none"/>
+
+            <g font-family="Arial"
+               font-size="13" fill="#17324d">
+
+                <text x="85" y="44" text-anchor="end">100</text>
+                <text x="85" y="129" text-anchor="end">10</text>
+                <text x="85" y="214" text-anchor="end">1</text>
+                <text x="85" y="299" text-anchor="end">0.1</text>
+                <text x="85" y="384" text-anchor="end">0.01</text>
+
+                <text x="100" y="402" text-anchor="middle">100</text>
+                <text x="460" y="402" text-anchor="middle">1000</text>
+                <text x="820" y="402" text-anchor="middle">10000</text>
+
+                <text x="460" y="435"
+                      text-anchor="middle">Current (A)</text>
+
+                <text transform="translate(25,210) rotate(-90)"
+                      text-anchor="middle">Operating / Clearing Time (s)</text>
+
+            </g>
+
+            <!-- Fuse tolerance band -->
+
+            <path d="M208 137
+                     C310 180 380 220 460 266
+                     S650 321 760 345
+                     L760 360
+                     C650 338 550 320 460 288
+                     S310 205 208 165 Z"
+                  fill="#16a34a" opacity="0.10"/>
+
+            <!-- Recloser fast -->
+
+            <path d="M208 215
+                     C300 245 380 280 460 303
+                     S650 350 760 370"
+                  stroke="#2563eb"
+                  stroke-width="3" fill="none"/>
+
+            <!-- Fuse minimum melting -->
+
+            <path d="M208 165
+                     C310 205 380 245 460 288
+                     S650 338 760 360"
+                  stroke="#16a34a"
+                  stroke-width="2.5"
+                  stroke-dasharray="7 5"
+                  fill="none"/>
+
+            <!-- Fuse total clearing -->
+
+            <path d="M208 137
+                     C310 180 380 220 460 266
+                     S650 321 760 345"
+                  stroke="#16a34a"
+                  stroke-width="2.5" fill="none"/>
+
+            <!-- Recloser slow -->
+
+            <path d="M208 105
+                     C300 150 380 215 460 244
+                     S650 290 760 320"
+                  stroke="#d97706"
+                  stroke-width="3" fill="none"/>
+
+            <!-- Feeder relay -->
+
+            <path d="M208 70
+                     C300 115 380 180 460 223
+                     S650 265 760 292"
+                  stroke="#dc2626"
+                  stroke-width="3" fill="none"/>
+
+            <!-- Example fault current -->
+
+            <path d="M460 40 V380"
+                  stroke="#475569"
+                  stroke-width="1.5"
+                  stroke-dasharray="5 4"/>
+
+            <rect x="474" y="50"
+                  width="155" height="27"
+                  rx="4" fill="#e2e8f0"/>
+
+            <text x="551" y="68"
+                  text-anchor="middle"
+                  font-family="Arial"
+                  font-size="12" fill="#17324d">
+                Fault current = 1000 A
+            </text>
+
+            <!-- Curve intersection points -->
+
+            <circle cx="460" cy="303" r="4"
+                    fill="#2563eb"/>
+
+            <circle cx="460" cy="288" r="4"
+                    fill="#16a34a"/>
+
+            <circle cx="460" cy="266" r="4"
+                    fill="#16a34a"/>
+
+            <circle cx="460" cy="244" r="4"
+                    fill="#d97706"/>
+
+            <circle cx="460" cy="223" r="4"
+                    fill="#dc2626"/>
+
+        </svg>
+
+        <div class="theory-legend">
+
+            <span>
+                <i class="legend-line curve-fast"></i>
+                Recloser Fast
+            </span>
+
+            <span>
+                <i class="legend-line curve-fuse-melt"></i>
+                Fuse Minimum Melting
+            </span>
+
+            <span>
+                <i class="legend-line curve-fuse-clear"></i>
+                Fuse Total Clearing
+            </span>
+
+            <span>
+                <i class="legend-line curve-slow"></i>
+                Recloser Slow
+            </span>
+
+            <span>
+                <i class="legend-line curve-relay"></i>
+                Feeder Relay
+            </span>
+
+        </div>
+
+        <figcaption>
+            Figure 7.1. Illustrative time-current
+            coordination diagram. Curves are schematic
+            and do not represent measured or manufacturer
+            protection characteristics.
+        </figcaption>
+
+    </figure>
+
+
+    <h4>7.7. Coordination Criteria</h4>
+
+    <div class="theory-info-card">
+
+        <h5>Criterion 1 - Fuse Saving</h5>
+
+        <div class="theory-formula">
+
+            t<sub>R,fast,clear</sub>
+            + &Delta;t<sub>FS</sub>
+            &lt;
+            t<sub>F,min melt</sub>
+
+        </div>
+
+        <p>
+            The fast recloser operation must interrupt
+            the fault before the downstream fuse
+            begins melting, with a sufficient margin.
+        </p>
+
+    </div>
+
+    <br>
+
+    <div class="theory-info-card">
+
+        <h5>Criterion 2 - Fuse Blowing</h5>
+
+        <div class="theory-formula">
+
+            t<sub>F,total clear</sub>
+            + &Delta;t<sub>FB</sub>
+            &lt;
+            t<sub>R,slow,trip</sub>
+
+        </div>
+
+        <p>
+            During delayed protection, the fuse
+            should clear the persistent lateral
+            fault before the recloser issues its
+            trip command.
+        </p>
+
+    </div>
+
+    <br>
+
+    <div class="theory-info-card">
+
+        <h5>Criterion 3 - Upstream Relay Coordination</h5>
+
+        <div class="theory-formula">
+
+            t<sub>R,clear</sub>
+            + &Delta;t<sub>CTI</sub>
+            &le;
+            t<sub>Relay,trip</sub>
+
+        </div>
+
+        <p>
+            The upstream feeder relay must allow
+            sufficient time for the downstream
+            recloser to clear the fault.
+        </p>
+
+    </div>
+
+    <div class="theory-note">
+
+        <strong>Coordination Time Interval (CTI):</strong>
+
+        The CTI provides additional separation
+        between protective device operations.
+        Its value must account for equipment
+        tolerances, reset behavior, operating
+        uncertainties, and interruption delays
+        without double-counting those delays.
+
+    </div>
+
+
+    <h4>7.8. Illustrative Coordination Assessment</h4>
+
+    <p>
+        Consider the following independent example
+        at a fault current of 1000 A.
+        The operating times and margins are
+        hypothetical values used to demonstrate
+        the coordination calculation.
+    </p>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Protection Characteristic</th>
+                    <th>Time (s)</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Recloser Fast Clearing</td>
+                    <td>0.08</td>
+                </tr>
+
+                <tr>
+                    <td>Fuse Minimum Melting</td>
+                    <td>0.12</td>
+                </tr>
+
+                <tr>
+                    <td>Fuse Total Clearing</td>
+                    <td>0.22</td>
+                </tr>
+
+                <tr>
+                    <td>Recloser Slow Trip</td>
+                    <td>0.40</td>
+                </tr>
+
+                <tr>
+                    <td>Recloser Slow Clearing</td>
+                    <td>0.45</td>
+                </tr>
+
+                <tr>
+                    <td>Feeder Relay Trip</td>
+                    <td>0.80</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Criterion</th>
+                    <th>Available Margin</th>
+                    <th>Required Margin</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Fuse Saving</td>
+                    <td>0.12 - 0.08 = 0.04 s</td>
+                    <td>0.02 s</td>
+                    <td>
+                        <span class="logic-status logic-allow">
+                            PASS
+                        </span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Fuse Blowing</td>
+                    <td>0.40 - 0.22 = 0.18 s</td>
+                    <td>0.05 s</td>
+                    <td>
+                        <span class="logic-status logic-allow">
+                            PASS
+                        </span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Relay Coordination</td>
+                    <td>0.80 - 0.45 = 0.35 s</td>
+                    <td>0.30 s</td>
+                    <td>
+                        <span class="logic-status logic-allow">
+                            PASS
+                        </span>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="theory-note">
+
+        <strong>Assessment limitation:</strong>
+
+        Passing the criteria at one current value
+        does not establish coordination across
+        the entire network. Coordination must
+        be checked over the relevant fault-current
+        range and for each applicable fault type.
+
+    </div>
+
+
+    <h4>7.9. Implementation in the Simulator</h4>
+
+    <p>
+        The coordination module will calculate
+        protection operating times, display fuse
+        characteristics and recloser curves on
+        logarithmic axes, and evaluate the
+        coordination margins at selected fault locations.
+    </p>
+
+    <p>
+        Where protective devices measure different
+        currents, the corresponding local current
+        must be used for each operating-time
+        calculation.
+    </p>
+
+    <p>
+        Repeated fast operations may accumulate
+        thermal energy in the fuse. A static TCC
+        comparison alone does not fully represent
+        this multi-shot thermal behavior.
+    </p>
+
+
+    <div class="theory-reference">
+
+        <strong>References:</strong>
+
+        <ol>
+
+            <li>
+                Schneider Electric, PowerLogic ADVC
+                Operations Manual, Appendix D -
+                IEC255 Inverse Time Tables.
+                <a href="https://productinfo.se.com/advc-operationsmanual/pkr39809_advc_operations-manual/English/BM_ADVC3%20Operations%20Manual_0000999204.xml/%24/TPC_ADVC3_OM_AppendixDIEC255InverseTimeTablesCPT_0001060607"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+            <li>
+                Schneider Electric, PowerLogic ADVC
+                Operations Manual, Protection
+                Discrimination and Timing.
+                <a href="https://productinfo.se.com/advc-operationsmanual/pkr39809_advc_operations-manual/English/BM_ADVC3%20Operations%20Manual_0000999204.xml/%24/TPC_ADVC3_OM_ProtectionDiscrimination_TimingCPT_0001012708"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+            <li>
+                Eaton, Recloser General Ratings
+                Information, CA280002EN.
+                <a href="https://www.eaton.com/content/dam/eaton/products/medium-voltage-power-distribution-control-systems/reclosers/recloser-general-ratings-information-catalog-ca280002en.pdf"
+                   target="_blank" rel="noopener noreferrer">
+                    View catalog
+                </a>
+            </li>
+
+        </ol>
+
+    </div>
+
+</article>
+
+
+<!-- ========================================
+     TOPIC 8 - COORDINATION FACTORS
+     ======================================== -->
+
+<article id="theory-factors"
+         class="theory-topic" hidden>
+
+    <h3>8. Factors Affecting Protection Coordination</h3>
+
+
+    <h4>8.1. Overview</h4>
+
+    <p>
+        Protection coordination depends on the
+        electrical characteristics of the network,
+        the operating behavior of protective
+        devices, and the selected protection
+        settings.
+    </p>
+
+    <p>
+        Changes in network impedance, fault type,
+        loading, grounding, and distributed
+        generation can alter the expected
+        protection operation.
+    </p>
+
+
+    <h4>8.2. Source and Transformer Impedance</h4>
+
+    <p>
+        Source impedance and transformer impedance
+        determine the available short-circuit
+        current supplied to the distribution feeder.
+        Higher equivalent impedance generally
+        reduces the available fault current.
+    </p>
+
+    <div class="theory-formula">
+
+        I<sub>3ph</sub> =
+        V<sub>LL</sub> /
+        (&radic;3 |Z<sub>1</sub>|)
+
+    </div>
+
+    <p>
+        For a balanced bolted three-phase fault,
+        with nominal prefault voltage assumed,
+        the equation relates the fault current
+        to the line-to-line voltage and positive
+        sequence Thevenin impedance at the fault.
+    </p>
+
+    <div class="theory-note">
+
+        <strong>Simulation relevance:</strong>
+
+        Source and transformer parameters will
+        be configured in Tab 2 and used as
+        inputs to the short-circuit calculations.
+
+    </div>
+
+
+    <h4>8.3. Feeder Impedance and Fault Location</h4>
+
+    <p>
+        The impedance between the source and the
+        fault location increases with feeder length.
+        Consequently, remote faults generally
+        produce lower currents than close-in
+        faults in a single-source radial network.
+    </p>
+
+    <div class="theory-formula">
+
+        Z<sub>line</sub> =
+        (r + jx)L
+
+    </div>
+
+    <p>
+        Here, r and x are the resistance and
+        reactance per unit length, and L
+        is the line segment length.
+    </p>
+
+    <p>
+        Protection pickup settings must provide
+        adequate sensitivity for low-current
+        remote faults while avoiding unnecessary
+        operation under normal load conditions.
+    </p>
+
+
+    <h4>8.4. Fault Types and Grounding Conditions</h4>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Fault Type</th>
+                    <th>Designation</th>
+                    <th>Relevant Sequence Networks</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Three-phase Fault</td>
+                    <td>3P</td>
+                    <td>Positive sequence</td>
+                </tr>
+
+                <tr>
+                    <td>Phase-to-phase Fault</td>
+                    <td>2P</td>
+                    <td>Positive and negative sequence</td>
+                </tr>
+
+                <tr>
+                    <td>Single-phase-to-earth Fault</td>
+                    <td>1P-G</td>
+                    <td>
+                        Positive, negative,
+                        and zero sequence
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p>
+        Earth fault current depends strongly
+        on the network neutral grounding method,
+        transformer winding connections, and
+        the available zero-sequence current paths.
+    </p>
+
+    <p>
+        Fault resistance can further reduce the
+        current detected by overcurrent elements,
+        potentially requiring more sensitive
+        earth fault protection.
+    </p>
+
+    <div class="theory-note">
+
+        <strong>Grounding requirement:</strong>
+
+        The zero-sequence network must reflect
+        the actual transformer connections and
+        grounding arrangement. A grounded neutral
+        must not be assumed on a delta-connected
+        winding without an appropriate grounding
+        arrangement.
+
+    </div>
+
+
+    <h4>8.5. Loading and Cold Load Pickup</h4>
+
+    <p>
+        Protection pickup currents must remain
+        compatible with the maximum expected
+        load current and minimum fault current
+        for the protected section.
+    </p>
+
+    <div class="theory-formula">
+
+        I<sub>load,max</sub>
+        &lt;
+        I<sub>pickup</sub>
+        &lt;
+        I<sub>fault,min</sub>
+
+    </div>
+
+    <p>
+        This inequality is a preliminary
+        phase-overcurrent screening condition,
+        rather than a complete setting rule.
+        Loading margins, sensitivity requirements,
+        measurement errors, and transient currents
+        must also be considered.
+    </p>
+
+    <p>
+        Following a prolonged outage, loss of
+        load diversity may cause the restored
+        load current to exceed its normal
+        steady-state value.
+    </p>
+
+    <p>
+        Cold Load Pickup (CLP) can temporarily
+        increase selected overcurrent thresholds
+        to reduce unwanted protection operation
+        during load restoration.
+    </p>
+
+
+    <h4>8.6. Equipment Characteristics and Thermal Effects</h4>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>Effect on Coordination</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>CT Ratio and Accuracy</td>
+                    <td>
+                        Affect the relationship between
+                        actual and measured current.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>CT Saturation</td>
+                    <td>
+                        May distort measured fault
+                        current and protection timing.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Circuit Breaker Operating Time</td>
+                    <td>
+                        Adds interruption delay to
+                        protection operating time.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Fuse Manufacturing Tolerance</td>
+                    <td>
+                        Produces a range of possible
+                        melting and clearing times.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Fuse Thermal Memory</td>
+                    <td>
+                        Repeated fault-current pulses
+                        can accumulate thermal energy.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Reclosing Dead Time</td>
+                    <td>
+                        Influences fault de-ionization,
+                        equipment recovery, and fuse cooling.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Protection Reset Behavior</td>
+                    <td>
+                        Affects timing accumulation
+                        during repeated fault events.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <h4>8.7. Distributed Generation</h4>
+
+    <p>
+        Distributed generation and distributed
+        energy resources may introduce additional
+        fault-current contributions and change
+        the direction of current flow through
+        protective devices.
+    </p>
+
+    <figure class="theory-figure">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 900 340"
+             role="img"
+             aria-label="Fault current contributions from the grid and distributed generation">
+
+            <rect width="900" height="340"
+                  rx="8" fill="#f8fafc"/>
+
+            <defs>
+
+                <marker id="dg-blue-arrow"
+                        markerWidth="8" markerHeight="8"
+                        refX="7" refY="4" orient="auto">
+                    <path d="M0 0 L8 4 L0 8Z"
+                          fill="#2563eb"/>
+                </marker>
+
+                <marker id="dg-orange-arrow"
+                        markerWidth="8" markerHeight="8"
+                        refX="7" refY="4" orient="auto">
+                    <path d="M0 0 L8 4 L0 8Z"
+                          fill="#d97706"/>
+                </marker>
+
+            </defs>
+
+            <g stroke="#334155" stroke-width="2.5"
+               fill="none">
+
+                <circle cx="70" cy="110" r="25"/>
+                <path d="M53 110 q8 -15 17 0 t17 0"/>
+
+                <path d="M95 110 H180"/>
+
+                <rect x="180" y="90"
+                      width="55" height="40" rx="4"/>
+
+                <path d="M235 110 H360"/>
+
+                <rect x="360" y="90"
+                      width="55" height="40" rx="4"/>
+
+                <path d="M415 110 H830"/>
+
+                <path d="M735 110 V230"/>
+
+                <circle cx="735" cy="260" r="30"/>
+
+            </g>
+
+            <circle cx="735" cy="110" r="4"
+                    fill="#334155"/>
+
+            <g font-family="Arial" font-size="14"
+               text-anchor="middle" fill="#17324d">
+
+                <text x="70" y="65">Utility Grid</text>
+                <text x="207" y="115">CB</text>
+                <text x="387" y="115">AR</text>
+                <text x="735" y="265"
+                      font-weight="bold">DG</text>
+                <text x="735" y="310">
+                    Distributed Generation
+                </text>
+
+            </g>
+
+            <path d="M110 75 H535"
+                  stroke="#2563eb" stroke-width="3"
+                  fill="none"
+                  marker-end="url(#dg-blue-arrow)"/>
+
+            <text x="320" y="60"
+                  font-family="Arial" font-size="14"
+                  text-anchor="middle" fill="#2563eb">
+                Grid Fault Current Contribution
+            </text>
+
+            <path d="M705 230 V150 H570"
+                  stroke="#d97706" stroke-width="3"
+                  fill="none"
+                  marker-end="url(#dg-orange-arrow)"/>
+
+            <text x="610" y="180"
+                  font-family="Arial" font-size="14"
+                  text-anchor="middle" fill="#d97706">
+                DG Contribution
+            </text>
+
+            <path d="M550 78
+                     l-15 27 h15
+                     l-10 27 l31 -35 h-15 l10 -19Z"
+                  fill="#dc2626"/>
+
+            <text x="550" y="55"
+                  font-family="Arial" font-size="15"
+                  text-anchor="middle"
+                  font-weight="bold" fill="#dc2626">
+                FAULT
+            </text>
+
+        </svg>
+
+        <figcaption>
+            Figure 8.1. Illustrative contributions
+            to a feeder fault from the utility
+            source and distributed generation.
+        </figcaption>
+
+    </figure>
+
+    <p>
+        Additional fault-current sources may cause
+        different protective devices to measure
+        different currents, reduce protection
+        sensitivity, alter fuse coordination,
+        or create reverse fault-current conditions.
+    </p>
+
+    <p>
+        Directional protection and suitable
+        distributed generation disconnection
+        logic may be required in networks with
+        bidirectional fault-current contributions.
+    </p>
+
+
+    <h4>8.8. Simulator Modeling Scope</h4>
+
+    <p>
+        The initial application focuses on
+        protection coordination in a simplified
+        single-source radial distribution network.
+    </p>
+
+    <div class="theory-table-wrapper">
+
+        <table class="theory-table">
+
+            <thead>
+                <tr>
+                    <th>Modeling Aspect</th>
+                    <th>Planned Representation</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Source and Transformer Impedance</td>
+                    <td>Equivalent electrical circuit.</td>
+                </tr>
+
+                <tr>
+                    <td>Feeder Impedance</td>
+                    <td>Individual line segment impedances.</td>
+                </tr>
+
+                <tr>
+                    <td>Fault Type and Location</td>
+                    <td>Configurable short-circuit scenarios.</td>
+                </tr>
+
+                <tr>
+                    <td>Fault Resistance</td>
+                    <td>
+                        Bolted faults as the baseline;
+                        resistive faults as an optional extension.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Neutral Grounding</td>
+                    <td>Defined zero-sequence network.</td>
+                </tr>
+
+                <tr>
+                    <td>Protection Curves</td>
+                    <td>Mathematical time-current models.</td>
+                </tr>
+
+                <tr>
+                    <td>Fuse Characteristics</td>
+                    <td>Minimum melting and total clearing curves.</td>
+                </tr>
+
+                <tr>
+                    <td>Automatic Reclosing</td>
+                    <td>
+                        Configurable event-driven
+                        switching sequence.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>CT Saturation</td>
+                    <td>Not explicitly modeled in the initial version.</td>
+                </tr>
+
+                <tr>
+                    <td>Detailed Fuse Thermal Memory</td>
+                    <td>Optional model extension.</td>
+                </tr>
+
+                <tr>
+                    <td>Distributed Generation</td>
+                    <td>Outside the initial single-source model.</td>
+                </tr>
+
+                <tr>
+                    <td>Electromagnetic Transients</td>
+                    <td>Outside the initial simulation scope.</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="theory-note">
+
+        <strong>Engineering limitation:</strong>
+
+        The application is an educational tool
+        for studying protection behavior.
+        Simplified simulation results do not
+        constitute validated settings for
+        real power system protection equipment.
+
+    </div>
+
+
+    <h4>8.9. Relationship Between Application Modules</h4>
+
+    <div class="theory-flow">
+
+        <div class="flow-step">
+            <strong>Tabs 2 and 3</strong>
+            <span>Network and short-circuit calculations</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Tabs 4 and 5</strong>
+            <span>Protection settings</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Tab 6</strong>
+            <span>Coordination assessment</span>
+        </div>
+
+        <div class="flow-arrow">&#8594;</div>
+
+        <div class="flow-step">
+            <strong>Tab 7</strong>
+            <span>Dynamic simulation and event log</span>
+        </div>
+
+    </div>
+
+
+    <div class="theory-reference">
+
+        <strong>References:</strong>
+
+        <ol>
+
+            <li>
+                Schneider Electric, PowerLogic ADVC
+                Operations Manual, Cold Load Pickup.
+                <a href="https://productinfo.se.com/advc-operationsmanual/pkr39809_advc_operations-manual/English/BM_ADVC3%20Operations%20Manual_0000999204.xml/%24/TPC_ADVC3_OM_ColdLoadPickupCLPCPT_0001030529"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+            <li>
+                Schneider Electric, PowerLogic ADVC
+                Operations Manual, Directional
+                Protection Overview.
+                <a href="https://productinfo.se.com/advc-operationsmanual/pkr39809_advc_operations-manual/English/BM_ADVC3%20Operations%20Manual_0000999204.xml/%24/TPC_ADVC3_OM_OverviewCPT_0001034644"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+            <li>
+                National Renewable Energy Laboratory
+                (NREL), Technical Report 78704,
+                Distribution Protection and Distributed
+                Energy Resource Considerations.
+                <a href="https://www.nrel.gov/docs/fy22osti/78704.pdf"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical report
+                </a>
+            </li>
+
+            <li>
+                Eaton, Coordination of Fuse Links
+                with Oil Circuit Reclosers,
+                TD132010EN.
+                <a href="https://www.eaton.com/content/dam/eaton/products/medium-voltage-power-distribution-control-systems/reclosers/oil-circuit-recloser-and-fuse-link-coordination-information-td132010en.pdf"
+                   target="_blank" rel="noopener noreferrer">
+                    View technical reference
+                </a>
+            </li>
+
+        </ol>
+
+    </div>
+
+</article>
+
+    </div>
+
+</div>
