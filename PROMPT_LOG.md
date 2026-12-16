@@ -484,7 +484,233 @@ The remaining limitation is that successful interface development does not estab
 
 ## 4. Milestone 2 – Power System Modeling and Short-Circuit Calculation
 
-To be completed after Milestone 2.
+## 4. Milestone 2 – Power System Modeling and Short-Circuit Calculation
+
+### 4.1. Network Modeling and Calculation Theory
+
+#### M2-P01 – Network Model Definition
+
+**Prompt**
+
+> Hôm nay chúng ta sẽ xử lý Milestone 2 và Milestone 3. Trước hết hãy xây dựng mô hình lưới điện cho Milestone 2, bao gồm nguồn điện 110 kV, máy biến áp 110/24 kV, các phân đoạn đường dây, vị trí Recloser và các máy biến áp phân phối. Hãy thống nhất bộ thông số mặc định trước khi viết code.
+
+**AI Response**
+
+The AI proposed a radial distribution network consisting of a 110 kV source, a 25 MVA power transformer, a 24 kV feeder with four line sections, one automatic recloser, and three distribution transformers protected by FCOs.
+
+A set of configurable default parameters was established for subsequent calculations.
+
+**Critical Evaluation**
+
+The proposed network is suitable for studying three-level protection coordination. However, the default electrical parameters are assumed educational values rather than verified operational network data.
+
+**Result**
+
+The network topology, equipment locations, default parameters, and fault positions were established.
+
+---
+
+#### M2-P02 – Power Source Modeling
+
+**Prompt**
+
+> Tiếp tục phần mô hình hóa nguồn điện 110 kV. Hãy xây dựng công thức tính tổng trở nguồn từ công suất ngắn mạch và tỷ số X/R. Phần mềm cần hỗ trợ cả trường hợp nhập công suất ngắn mạch và nhập điện kháng nguồn.
+
+**AI Response**
+
+The AI developed the equivalent Thevenin source model and established formulas for calculating source resistance, reactance, short-circuit current, and equivalent impedance referred to the 24 kV side.
+
+Two equivalent source input modes were defined.
+
+**Critical Evaluation**
+
+Both input modes must produce equivalent results when supplied with consistent parameters. The source impedance must be referred to the same voltage level before being combined with transformer and feeder impedances.
+
+**Result**
+
+The source calculation model and reference numerical results were established.
+
+---
+
+#### M2-P03 – Power Transformer Modeling
+
+**Prompt**
+
+> Hãy tiếp tục tính toán các thông số của máy biến áp 110/24 kV dựa trên công suất định mức, điện áp ngắn mạch và tổn hao ngắn mạch đã thống nhất. Sau đó kết hợp với tổng trở nguồn để xác định dòng ngắn mạch tại thanh cái 24 kV.
+
+**AI Response**
+
+The AI established formulas for transformer rated currents, resistance, leakage reactance, and equivalent short-circuit impedance.
+
+The transformer impedance was combined with the referred source impedance to calculate the prospective fault current at the 24 kV bus.
+
+A zig-zag grounding transformer and neutral grounding resistor were included in the proposed grounding model.
+
+**Critical Evaluation**
+
+The YNd11 transformer has a delta-connected secondary winding without an accessible neutral point. A separate grounding arrangement is therefore required for the selected resistance-grounded network model.
+
+**Result**
+
+The transformer equivalent circuit and the 24 kV bus impedance model were defined.
+
+---
+
+#### M2-P04 – Per-Unit and Sequence Networks
+
+**Prompt**
+
+> Tiếp tục phần hệ đơn vị tương đối và tổng trở các mạng thứ tự. Hãy thống nhất các đại lượng cơ bản, sơ đồ thứ tự thuận, nghịch, không và phương pháp tính toán sẽ sử dụng trong Python.
+
+**AI Response**
+
+The AI established a common base power of 100 MVA and corresponding base quantities for each voltage level.
+
+Positive-, negative-, and zero-sequence equivalent networks were developed. Complex impedances expressed in ohms were selected for internal calculations, while per-unit values were retained for display and comparison.
+
+**Critical Evaluation**
+
+The neutral grounding resistance must be represented as three times its physical value in the zero-sequence network.
+
+The zero-sequence source path through the delta-connected winding must not be treated as an ordinary series connection with the upstream network.
+
+**Result**
+
+The calculation conventions, sequence networks, and internal data units were established.
+
+---
+
+### 4.2. Tab 2 Development and Troubleshooting
+
+#### M2-P05 – Power Source and Transformer Interface
+
+**Prompt**
+
+> Bây giờ hãy triển khai Tab 2 dựa trên toàn bộ công thức và thông số đã thống nhất. Hãy chuẩn bị các file cần thiết và hướng dẫn tôi thật kỹ cách đưa chúng vào dự án, cập nhật app.py và index.html như ở Milestone 1.
+
+**AI Response**
+
+The AI generated Python calculation modules, a Flask API, default JSON configuration, HTML templates, CSS styles, JavaScript, and a unit-test file.
+
+The interface provided configurable source, transformer, grounding, and calculation-base parameters.
+
+Instructions were provided for integrating the new files into the existing Flask application.
+
+**Critical Evaluation**
+
+Electrical calculations should be performed by the Python backend rather than using hard-coded frontend results.
+
+The modular implementation preserves the existing theoretical background and supports subsequent integration with the feeder and protection modules.
+
+**Result**
+
+Tab 2 was integrated into the application.
+
+---
+
+#### M2-P06 – Flask API Troubleshooting
+
+**Prompt**
+
+> Tôi đã chèn các đoạn code vào index.html nhưng giao diện Tab 2 không tự điền thông số mặc định và xuất hiện lỗi Unexpected token '<', is not valid JSON. Hãy kiểm tra hình ảnh tôi gửi và hướng dẫn tôi cách xử lý.
+
+**AI Response**
+
+The AI identified that the frontend was receiving an HTML response instead of the expected JSON response.
+
+The troubleshooting procedure focused on Flask Blueprint registration, API endpoint definitions, registered routes, and direct endpoint access.
+
+**Critical Evaluation**
+
+Successful HTML and CSS rendering does not guarantee that the backend API is operating correctly.
+
+The exact cause of the unexpected response was not independently confirmed.
+
+**Result**
+
+The student confirmed that the API connection issue was resolved.
+
+---
+
+### 4.3. Distribution Feeder and Short-Circuit Calculation
+
+#### M2-P07 – Feeder Modeling and Short-Circuit Theory
+
+**Prompt**
+
+> Tiếp tục xây dựng mô hình đường dây 24 kV và tính toán ngắn mạch. Phần lý thuyết hãy trình bày chung trong một phần, bao gồm tổng trở từng phân đoạn, dòng điện phụ tải và công thức tính ngắn mạch ba pha, hai pha và một pha chạm đất.
+
+**AI Response**
+
+The AI developed the feeder impedance model for four line sections and calculated cumulative sequence impedances at each bus.
+
+Distribution transformer loading and feeder operating currents were determined.
+
+Formulas for three-phase, phase-to-phase, and single-phase-to-earth faults were established, including configurable fault resistance.
+
+**Critical Evaluation**
+
+Line zero-sequence impedance depends on conductor arrangement and earth-return conditions, not solely on conductor type.
+
+The model neglects distributed generation, line shunt capacitance, and load contributions to fault current. Faults on transformer laterals are located on the medium-voltage side.
+
+**Result**
+
+The feeder model and short-circuit calculation methodology were established.
+
+---
+
+#### M2-P08 – Python Calculation Engine and Tab 3 Development
+
+**Prompt**
+
+> Hãy gộp phần xây dựng thuật toán Python và triển khai Tab 3. Chuẩn bị sẵn các file code cần thiết cho tôi. Không cần giải thích quá nhiều về code, chỉ cần hướng dẫn cụ thể cách chèn vào dự án hiện tại. Tab 3 phải sử dụng được các thông số đã nhập ở Tab 2.
+
+**AI Response**
+
+The AI generated the feeder calculation module, short_circuit.py, Flask feeder API, default feeder configuration, HTML template, CSS stylesheet, and JavaScript module.
+
+The implementation included configurable line parameters, recloser locations, distribution transformers, FCO settings, fault locations, and fault resistance.
+
+The interface also included a single-line diagram, load summary, sequence impedance results, phase currents, residual current, and fault current visualization.
+
+**Critical Evaluation**
+
+The feeder calculations must use the latest applied source configuration from Tab 2.
+
+Fault locations immediately upstream and downstream of the recloser must be distinguished even when their calculated prospective fault currents are identical.
+
+The model is limited to a radial network with four line sections and three distribution transformers.
+
+**Result**
+
+The Tab 3 implementation package and integration instructions were prepared. Complete end-to-end verification remains pending.
+
+---
+
+### Milestone 2 Evaluation
+
+| Development Task | Status |
+|---|---|
+| Network Model Definition | Completed |
+| Power Source Modeling | Completed |
+| Power Transformer Modeling | Completed |
+| Per-Unit and Sequence Networks | Completed |
+| Tab 2 Development | Implemented |
+| Flask API Troubleshooting | Resolved |
+| Distribution Feeder Modeling | Completed |
+| Short-Circuit Calculation Engine | Implemented |
+| Tab 3 Development | Implemented |
+| Comprehensive Manual Verification | Pending |
+| Full Integration Testing | Pending |
+
+AI assistance was used to establish the electrical calculation methodology, generate the Python calculation modules, implement the web interfaces, and resolve integration issues.
+
+The resulting network model provides the required input data for feeder relay settings, recloser protection, and time-current coordination in Milestone 3.
+
+Detailed numerical validation and complete integration testing remain necessary before the final application can be considered fully verified.
+
+---
 
 ## 5. Milestone 3 – Protection Settings and Coordination
 
