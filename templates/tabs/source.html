@@ -1,0 +1,70 @@
+<div id="source-module" class="source-module">
+    <h3>110 kV System and 110/24 kV Substation</h3>
+    <p class="source-description">Configure the upstream source, power transformer and neutral grounding system. All calculations are performed by the Python backend.</p>
+    <form id="source-form">
+        <div class="source-grid">
+            <fieldset class="source-panel">
+                <legend>1. Power Source</legend>
+                <div class="source-fields">
+                    <label>Nominal voltage (kV)<input value="110" readonly></label>
+                    <label>Input mode<select id="src-mode"><option value="power">Short-circuit power</option><option value="reactance">System reactance</option></select></label>
+                    <label id="src-power-field">Short-circuit power (MVA)<input id="src-sk" type="number" min="0.000001" step="any" required></label>
+                    <label id="src-reactance-field" hidden>System reactance at 110 kV (Ω)<input id="src-x" type="number" min="0.000001" step="any" disabled></label>
+                    <label>X/R ratio<input id="src-xr" type="number" min="0.000001" step="any" required></label>
+                    <label>Frequency (Hz)<input value="50" readonly></label>
+                </div>
+            </fieldset>
+            <fieldset class="source-panel">
+                <legend>2. Power Transformer</legend>
+                <div class="source-fields">
+                    <label>Primary voltage (kV)<input value="110" readonly></label>
+                    <label>Secondary voltage (kV)<input value="24" readonly></label>
+                    <label>Rated power (MVA)<input id="src-rated" type="number" min="0.000001" step="any" required></label>
+                    <label>Short-circuit voltage (%)<input id="src-uk" type="number" min="0.000001" step="any" required></label>
+                    <label>Load loss (kW)<input id="src-loss" type="number" min="0" step="any" required></label>
+                    <label>Vector group<input value="YNd11" readonly></label>
+                </div>
+            </fieldset>
+            <fieldset class="source-panel">
+                <legend>3. Neutral Grounding</legend>
+                <div class="source-fields">
+                    <label>Grounding method<input value="Zig-zag + NGR" readonly></label>
+                    <label>Neutral resistance Rn (Ω)<input id="src-rn" type="number" min="0" step="any" required></label>
+                    <label>Zig-zag R0 (Ω)<input id="src-r0" type="number" min="0" step="any" required></label>
+                    <label>Zig-zag X0 (Ω)<input id="src-x0" type="number" min="0" step="any" required></label>
+                </div>
+                <p class="source-description">The delta winding blocks external zero-sequence current. The grounding branch is modeled as Z0 = R0 + jX0 + 3Rn.</p>
+            </fieldset>
+            <fieldset class="source-panel">
+                <legend>4. Calculation Base</legend>
+                <div class="source-fields">
+                    <label>Base power (MVA)<input id="src-base" type="number" min="0.000001" step="any" required></label>
+                    <label>Prefault voltage (p.u.)<input id="src-prefault" type="number" min="0.000001" step="any" required></label>
+                </div>
+                <p class="source-description">The source fault level is specified at nominal voltage. Prefault voltage scales the calculated fault currents.</p>
+            </fieldset>
+        </div>
+        <div class="source-actions"><button type="submit" id="src-calculate">Calculate &amp; Apply</button><button type="button" id="src-reset" class="source-secondary">Reset Defaults</button></div>
+        <p id="src-status" role="status" aria-live="polite"></p>
+    </form>
+    <div id="src-results" hidden>
+        <section class="source-panel">
+            <h4>5. 24 kV Bus Fault Currents</h4>
+            <div class="source-ratings">
+                <div><span>3P fault</span><strong id="src-i3"></strong></div>
+                <div><span>2P fault</span><strong id="src-i2"></strong></div>
+                <div><span>1P-G fault</span><strong id="src-ig"></strong></div>
+            </div>
+            <p class="source-description">Bolted faults, symmetrical RMS. The 12.5 kA recloser rating is a reference, not a full equipment suitability assessment.</p>
+        </section>
+        <section class="source-panel">
+            <h4>6. Equivalent Impedances</h4>
+            <div class="source-table-wrap"><table class="source-table"><thead><tr><th>Component</th><th>R (Ω)</th><th>X (Ω)</th><th>|Z| (Ω)</th><th>R (p.u.)</th><th>X (p.u.)</th></tr></thead><tbody id="src-impedances"></tbody></table></div>
+        </section>
+        <section class="source-panel">
+            <h4>7. Additional Results</h4>
+            <div class="source-table-wrap"><table class="source-table"><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody id="src-summary"></tbody></table></div>
+        </section>
+    </div>
+    <p class="source-description">Educational Thevenin model: balanced prefault voltage, Z2 = Z1, no load or shunt-capacitance contribution, nominal transformer ratio. Not a complete IEC 60909 implementation.</p>
+</div>

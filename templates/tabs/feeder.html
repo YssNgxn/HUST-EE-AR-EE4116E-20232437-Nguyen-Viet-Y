@@ -1,0 +1,44 @@
+<div class="source-module feeder-module" id="feeder-module">
+  <h3>24 kV Distribution Feeder and Loads</h3>
+  <p class="source-description">Configure line sections, device locations and distribution transformers. Fault currents use the last applied Tab 2 source configuration.</p>
+  <form id="feeder-form">
+    <fieldset class="source-panel">
+      <legend>1. Feeder Configuration</legend>
+      <p class="source-description">Impedance parameters are in Ω/km. Conductor presets are illustrative and editable.</p>
+      <div class="source-table-wrap"><table class="source-table feeder-input"><thead><tr><th>Section</th><th>Length (km)</th><th>Conductor</th><th>r1</th><th>x1</th><th>r2</th><th>x2</th><th>r0</th><th>x0</th></tr></thead><tbody id="fd-segments"></tbody></table></div>
+    </fieldset>
+    <fieldset class="source-panel">
+      <legend>2. Device Locations</legend>
+      <div class="source-fields"><label>Recloser location<select id="fd-ar"><option value="B1">B1 – end of L1</option><option value="B2">B2 – end of L2</option><option value="B3">B3 – end of L3</option></select></label><label>Feeder breaker<input readonly value="CB-F01 – feeder head"></label></div>
+      <p class="source-description">A transformer connected at the recloser node is assumed to be connected on its downstream side. FCOs are located at their respective transformer taps.</p>
+      <div class="feeder-diagram" id="fd-diagram"></div>
+    </fieldset>
+    <fieldset class="source-panel">
+      <legend>3. Distribution Transformers and FCOs</legend>
+      <div class="source-table-wrap"><table class="source-table feeder-input"><thead><tr><th>Transformer</th><th>Bus</th><th>Rated kVA</th><th>Loading (%)</th><th>Power factor</th><th>Fuse type</th><th>Fuse rating (A)</th></tr></thead><tbody id="fd-loads"></tbody></table></div>
+      <p class="source-description">24/0.4 kV transformers, balanced lagging loads. Fuse ratings are preliminary; coordination is assessed in Tab 6.</p>
+    </fieldset>
+    <fieldset class="source-panel">
+      <legend>4. Short-Circuit Calculation</legend>
+      <div class="source-fields">
+        <label>Fault location<select id="fd-location"></select></label>
+        <label>Fault type<select id="fd-type"><option>3P</option><option>2P</option><option>1P-G</option></select></label>
+        <label>Fault resistance (Ω)<input id="fd-rf" type="number" min="0" step="any" value="0" required></label>
+      </div>
+      <p class="source-description">3P: balanced fault, resistance per phase. 2P: B–C fault, resistance between phases. 1P-G: C–ground fault, resistance to earth. Transformer branch faults are on the 24 kV side after the FCO.</p>
+    </fieldset>
+    <div class="source-actions"><button type="submit">Calculate &amp; Apply</button><button type="button" class="source-secondary" id="fd-reset">Reset Feeder Defaults</button></div>
+  </form>
+  <p id="fd-status" role="status" aria-live="polite">Waiting for Tab 2 source parameters...</p>
+  <div id="fd-results" hidden>
+    <section class="source-panel"><h4>5. Selected Fault Results</h4><p id="fd-fault-label" class="source-description"></p>
+      <div class="source-ratings"><div><span>Maximum phase current</span><strong id="fd-fault-current">—</strong></div><div><span>Residual current (3I0)</span><strong id="fd-residual">—</strong></div><div><span>Fault distance</span><strong id="fd-distance">—</strong></div></div>
+      <div class="source-table-wrap"><table class="source-table"><thead><tr><th>Phase / sequence</th><th>Current (A RMS)</th></tr></thead><tbody id="fd-phase-results"></tbody></table></div>
+      <h4>Fault contribution seen by protection devices</h4><div class="source-table-wrap"><table class="source-table"><thead><tr><th>Device</th><th>Max phase (A)</th><th>Residual (A)</th></tr></thead><tbody id="fd-device-results"></tbody></table></div>
+      <p class="source-description">Zero indicates no fault contribution through that device in the closed, single-source radial network; normal load currents are not included in this fault calculation.</p>
+    </section>
+    <section class="source-panel"><h4>6. Load Summary</h4><div class="source-ratings"><div><span>Feeder relay load</span><strong id="fd-cb-load">—</strong></div><div><span>Recloser load</span><strong id="fd-ar-load">—</strong></div><div><span>Total feeder length</span><strong id="fd-length">—</strong></div></div><p class="source-description" id="fd-load-summary"></p><div class="source-table-wrap"><table class="source-table"><thead><tr><th>Transformer</th><th>Bus</th><th>Operating kVA</th><th>Rated A</th><th>Load A</th><th>Fuse</th></tr></thead><tbody id="fd-load-results"></tbody></table></div></section>
+    <section class="source-panel"><h4>7. Equivalent Sequence Impedances at Each Bus (Ω)</h4><div class="source-table-wrap"><table class="source-table"><thead><tr><th>Bus</th><th>Distance (km)</th><th>Z1</th><th>Z2</th><th>Z0</th></tr></thead><tbody id="fd-impedance-results"></tbody></table></div></section>
+    <section class="source-panel"><h4>8. Bolted Fault Current Summary (Rf = 0 Ω)</h4><div class="source-table-wrap"><table class="source-table"><thead><tr><th>Location</th><th>Distance (km)</th><th>3P (A)</th><th>2P (A)</th><th>1P-G (A)</th><th>Protection path</th></tr></thead><tbody id="fd-fault-results"></tbody></table></div><div class="feeder-diagram" id="fd-chart"></div></section>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+{
+  "recloser_after_bus": "B2",
+  "segments": [
+    {"id":"L1","length_km":2,"conductor":"ACSR-95","r1":0.32,"x1":0.35,"r2":0.32,"x2":0.35,"r0":0.65,"x0":1.15},
+    {"id":"L2","length_km":3,"conductor":"ACSR-95","r1":0.32,"x1":0.35,"r2":0.32,"x2":0.35,"r0":0.65,"x0":1.15},
+    {"id":"L3","length_km":4,"conductor":"ACSR-70","r1":0.45,"x1":0.36,"r2":0.45,"x2":0.36,"r0":0.78,"x0":1.2},
+    {"id":"L4","length_km":6,"conductor":"ACSR-70","r1":0.45,"x1":0.36,"r2":0.45,"x2":0.36,"r0":0.78,"x0":1.2}
+  ],
+  "loads": [
+    {"id":"T1","bus":"B1","rated_kva":400,"loading_percent":80,"power_factor":0.9,"fuse_type":"K","fuse_rating_a":15},
+    {"id":"T2","bus":"B3","rated_kva":630,"loading_percent":80,"power_factor":0.9,"fuse_type":"K","fuse_rating_a":25},
+    {"id":"T3","bus":"B4","rated_kva":1000,"loading_percent":80,"power_factor":0.9,"fuse_type":"K","fuse_rating_a":40}
+  ]
+}

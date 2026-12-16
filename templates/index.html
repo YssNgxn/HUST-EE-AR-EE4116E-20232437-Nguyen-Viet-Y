@@ -11,6 +11,8 @@
 
     <link rel="stylesheet"
       href="{{ url_for('static', filename='css/theory.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/source.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/feeder.css') }}">
 </head>
 
 <body>
@@ -104,39 +106,21 @@
 
 
         <!-- TAB 2 -->
-        <section id="tab-source" class="tab-content"
-                 role="tabpanel" aria-labelledby="btn-source" hidden>
+<section id="tab-source" class="tab-content"
+         role="tabpanel" aria-labelledby="btn-source" hidden>
 
-            <h2>02. 110 kV System and 110/24 kV Substation</h2>
+    {% include "tabs/source.html" %}
 
-            <p>
-                Power source, transformer parameters,
-                and equivalent impedance calculation.
-            </p>
-
-            <div class="content-panel">
-                <p>To be developed in Milestone 2.</p>
-            </div>
-
-        </section>
+</section>
 
 
         <!-- TAB 3 -->
-        <section id="tab-feeder" class="tab-content"
-                 role="tabpanel" aria-labelledby="btn-feeder" hidden>
+<section id="tab-feeder" class="tab-content"
+         role="tabpanel" aria-labelledby="btn-feeder" hidden>
 
-            <h2>03. 24 kV Distribution Feeder and Loads</h2>
+    {% include "tabs/feeder.html" %}
 
-            <p>
-                Feeder configuration, line segments, distribution
-                transformers, fuses, and short-circuit calculation.
-            </p>
-
-            <div class="content-panel">
-                <p>To be developed in Milestone 2.</p>
-            </div>
-
-        </section>
+</section>
 
 
         <!-- TAB 4 -->
@@ -222,7 +206,9 @@
 
     <!-- JAVASCRIPT -->
     <script src="{{ url_for('static', filename='js/app.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/theory.js') }}"></script>
+<script src="{{ url_for('static', filename='js/theory.js') }}"></script>
+<script src="{{ url_for('static', filename='js/source.js') }}"></script>
+<script src="{{ url_for('static', filename='js/feeder.js') }}"></script>
 
 </body>
 </html>

@@ -1,0 +1,11 @@
+.feeder-module .feeder-input input,.feeder-module .feeder-input select { width:100%; min-width:72px; font:inherit; padding:8px; border:1px solid #dce3eb; border-radius:5px; background:white; color:#1e293b; }
+.feeder-module .feeder-input select { min-width:90px; }
+.feeder-module .source-panel h4 { margin:16px 0 10px; }
+.feeder-module .source-panel h4:first-child { margin-top:0; }
+.feeder-module .source-table-wrap { margin:12px 0; }
+.feeder-diagram { margin-top:14px; background:#f8fafc; border:1px solid #dce3eb; border-radius:6px; padding:12px; overflow-x:auto; }
+.feeder-diagram svg { display:block; width:100%; min-width:560px; height:auto; color:#17324d; }
+#fd-status { font-size:14px; margin:12px 0; min-height:20px; color:#475569; }
+#fd-status[data-kind="error"] { color:#b91c1c; }
+#fd-status[data-kind="success"] { color:#15803d; }
+.feeder-module .source-ratings strong { font-size:clamp(17px,2.2vw,25px); }

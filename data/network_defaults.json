@@ -1,0 +1,8 @@
+{
+  "source": {"mode": "power", "voltage_kv": 110, "short_circuit_mva": 1500, "reactance_ohm": 8.026632716306411, "xr_ratio": 10},
+  "transformer": {"primary_kv": 110, "secondary_kv": 24, "rated_mva": 25, "uk_percent": 10.5, "loss_kw": 120, "vector_group": "YNd11"},
+  "grounding": {"method": "zigzag_ngr", "neutral_resistance_ohm": 20, "r0_ohm": 0.2, "x0_ohm": 1.0},
+  "base_mva": 100,
+  "prefault_pu": 1.0,
+  "frequency_hz": 50
+}

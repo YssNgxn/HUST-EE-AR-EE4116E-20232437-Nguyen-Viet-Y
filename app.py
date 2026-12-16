@@ -1,6 +1,11 @@
 from flask import Flask, render_template
+from backend.source_api import source_api
+from backend.feeder_api import feeder_api
 
 app = Flask(__name__)
+
+app.register_blueprint(source_api)
+app.register_blueprint(feeder_api)
 
 
 @app.route("/")
