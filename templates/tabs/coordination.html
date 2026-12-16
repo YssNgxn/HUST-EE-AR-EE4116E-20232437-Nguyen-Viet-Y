@@ -1,0 +1,60 @@
+<div class="source-module coordination-module" id="coordination-module">
+  <h3>Time-Current Protection Coordination</h3>
+  <p class="source-description">Compare CB-F01, automatic recloser and branch fuses using the applied settings in Tabs 2–5.</p>
+  <form id="coord-form" class="source-panel">
+    <h4>Fault condition</h4>
+    <div class="source-fields coord-fields">
+      <label>Fault location<select id="coord-location" required></select></label>
+      <label>Fault type<select id="coord-kind"><option value="3P">3P — Three-phase</option><option value="2P">2P — Phase-to-phase</option><option value="1P-G">1P-G — Single-phase to ground</option></select></label>
+      <label>Fault resistance (Ω)<input type="number" id="coord-rf" min="0" step="any" value="0" required></label>
+      <label>Relay coordination interval (s)<input id="coord-cti" type="text" readonly value="—"></label>
+    </div>
+    <div class="source-actions"><button type="submit" id="coord-run" disabled>Calculate Coordination</button><button type="button" class="source-secondary" id="coord-sync">Use Tab 3 Selected Fault</button></div>
+    <p class="source-description">This fault selection is local to Tab 6. The target coordination interval is configured in Tab 4.</p>
+  </form>
+  <p id="coord-status" role="status" aria-live="polite">Waiting for applied settings in Tabs 2–5...</p>
+  <div id="coord-results" hidden>
+    <section class="source-panel">
+      <h4>1. Time-current characteristic curves</h4>
+      <div class="coord-toolbar">
+        <label>Relay / AR curve basis<select id="coord-basis"><option value="clearing_s">Total clearing time</option><option value="operate_s">Protection operating time</option></select></label>
+        <label>Current range<select id="coord-range"><option value="full">Full range</option><option value="focus">Around selected fault</option></select></label>
+        <button type="button" id="coord-toggle-all">Show all curves</button>
+      </div>
+      <div id="coord-legend" class="coord-legend"></div>
+      <div id="coord-chart" class="coord-chart"></div>
+      <p id="coord-plot-info" class="source-description"></p>
+      <p id="coord-warning" class="source-description coord-warning" hidden></p>
+      <p class="source-description">Logarithmic axes. Relay/AR curves show the earliest enabled element for the chosen fault type. Dashed fuse lines are minimum melting (MM); solid fuse lines are total clearing (TC). Only the available graphical anchor range is plotted.</p>
+    </section>
+    <section class="source-panel">
+      <h4>2. Selected fault — prospective device response</h4>
+      <p id="coord-fault-label" class="source-description"></p>
+      <div class="source-ratings"><div><span>Fault phase current</span><strong id="coord-phase">—</strong></div><div><span>Residual current</span><strong id="coord-earth">—</strong></div><div><span>Target CTI</span><strong id="coord-target">—</strong></div></div>
+      <div class="source-table-wrap"><table class="source-table"><thead><tr><th>Device / profile</th><th>First element</th><th>Operate / MM (s)</th><th>Clear / TC (s)</th><th>Data status</th></tr></thead><tbody id="coord-devices"></tbody></table></div>
+      <p id="coord-active" class="source-description"></p>
+    </section>
+    <section class="source-panel">
+      <h4>3. Selected fault coordination assessment</h4>
+      <div class="source-table-wrap"><table class="source-table"><thead><tr><th>Comparison</th><th>Later time (s)</th><th>Earlier time (s)</th><th>Margin (s)</th><th>Target (s)</th><th>Result</th></tr></thead><tbody id="coord-checks"></tbody></table></div>
+      <ul class="coord-method">
+        <li>CB / AR: relay operating time − AR total clearing time ≥ target CTI.</li>
+        <li>Fuse saving: fuse MM − AR Fast clearing time &gt; 0, one cold-fuse shot.</li>
+        <li>Fuse clearing: AR Slow operating time − fuse TC &gt; 0.</li>
+        <li>CB / fuse: relay operating time − fuse TC ≥ target CTI.</li>
+      </ul>
+      <p class="source-description">Each comparison concerns only devices on the same fault path. MODEL PASS / FAIL applies to the simplified ideal relay model. EST. PASS / FAIL is an approximate graphical comparison; UNVERIFIED denotes an extrapolated or adjusted fuse estimate. No result establishes field suitability.</p>
+    </section>
+    <section class="source-panel">
+      <h4>4. Bolted-fault coordination summary</h4>
+      <div class="coord-toolbar"><label>Filter fault type<select id="coord-filter"><option value="all">All fault types</option><option>3P</option><option>2P</option><option>1P-G</option></select></label><button type="button" id="coord-export">Export Coordination CSV</button></div>
+      <div class="source-table-wrap coord-scroll"><table class="source-table"><thead><tr><th>Location</th><th>Fault</th><th>Current (A)</th><th>Comparison</th><th>Margin (s)</th><th>Target (s)</th><th>Result</th></tr></thead><tbody id="coord-cases"></tbody></table></div>
+      <p class="source-description">All listed network locations at zero fault resistance. These are independent prospective faults, not a simulated reclosing sequence.</p>
+    </section>
+    <section class="source-panel">
+      <h4>5. Fuse data reference</h4>
+      <div class="source-table-wrap"><table class="source-table"><thead><tr><th>Fuse</th><th>Transformer</th><th>Bus</th><th>Link</th><th>Load current (A)</th><th>Reference data</th></tr></thead><tbody id="coord-fuses"></tbody></table></div>
+      <p class="source-description">S&amp;C Positrol reference charts: <a href="https://www.sandc.com/en/contact-us/time-current-characteristic-curves/" target="_blank" rel="noopener">TCC 165-6 / 165-6-2 (K), 170-6 / 170-6-2 (T)</a>. Approximate graphical data: 15, 25 and 40 A; 25 °C; initially unloaded. Multiple-shot heating/cooling, transformer inrush and actual tolerances are not included.</p>
+    </section>
+  </div>
+</div>

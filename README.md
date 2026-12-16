@@ -185,12 +185,23 @@ project/
 Some directories are reserved for implementation
 in subsequent milestones.
 
+
 ## 7. Development Progress
 
 - [x] Milestone 1: Project initialization and theoretical background
 - [x] Milestone 2: Power system modeling and short-circuit calculation
-- [ ] Milestone 3: Protection settings and coordination
+- [x] Milestone 3: Protection settings and coordination
 - [ ] Milestone 4: Fault simulation, testing, and final documentation
+
+Current status: Milestone 3 development completed.
+
+The power system calculation engine, feeder protection
+relay settings, automatic recloser settings and
+time-current protection coordination have been implemented.
+
+Dynamic fault simulation and final application testing
+will be completed in Milestone 4.
+
 
 ### 7.1. Milestone 1 – Completed
 

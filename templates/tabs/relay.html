@@ -1,0 +1,36 @@
+<div class="source-module relay-module" id="relay-module">
+  <h3>Feeder Protection Relay Settings</h3>
+  <p class="source-description">Digital relay at CB-F01 • 24 kV feeder head • Primary RMS current settings. IEC inverse-time curves and definite-time elements.</p>
+  <form id="relay-form">
+    <fieldset class="source-panel"><legend>1. Relay and Circuit Breaker</legend>
+      <div class="source-fields">
+        <label>CT primary (A)<input type="number" id="rl-ct-primary" min="0.001" step="any" required></label>
+        <label>CT secondary (A)<input type="number" id="rl-ct-secondary" min="0.001" step="any" required></label>
+        <label>Breaker opening time (ms)<input type="number" id="rl-opening" min="0" step="any" required></label>
+        <label>Target CTI (s)<input type="number" id="rl-cti" min="0.001" step="any" required></label>
+      </div>
+    </fieldset>
+    <fieldset class="source-panel"><legend>2. Overcurrent Protection Settings</legend>
+      <div class="source-table-wrap"><table class="source-table relay-input"><thead><tr><th>Function</th><th>Enabled</th><th>Pickup (A primary)</th><th>Curve</th><th>TMS</th><th>Delay (s)</th></tr></thead><tbody id="rl-elements"></tbody></table></div>
+      <p class="source-description">50P/50N use definite time. For 51P/51N, TMS applies to inverse curves; delay applies only to DT.</p>
+    </fieldset>
+    <div class="source-actions"><button type="submit">Calculate &amp; Apply</button><button type="button" id="rl-reset" class="source-secondary">Reset Relay Defaults</button></div>
+  </form>
+  <p id="rl-status" role="status" aria-live="polite">Loading relay settings...</p>
+  <div id="rl-results" hidden>
+    <section class="source-panel"><h4>3. Applied Relay Settings</h4><div class="source-table-wrap"><table class="source-table"><thead><tr><th>Function</th><th>Primary pickup (A)</th><th>Secondary pickup (A)</th><th>Curve</th><th>Enabled</th></tr></thead><tbody id="rl-applied"></tbody></table></div></section>
+    <section class="source-panel" id="rl-network" hidden><h4>4. Network Reference and Preliminary Assessment</h4>
+      <div class="source-ratings"><div><span>Feeder load</span><strong id="rl-load">—</strong></div><div><span>Min. bolted 2P</span><strong id="rl-min-phase">—</strong></div><div><span>Min. bolted 1P-G</span><strong id="rl-min-earth">—</strong></div></div>
+      <p id="rl-max-down" class="source-description"></p>
+      <div class="source-table-wrap"><table class="source-table"><thead><tr><th>Criterion</th><th>Status</th></tr></thead><tbody id="rl-assessment"></tbody></table></div>
+      <p class="source-description">Preliminary checks only. They do not establish fuse coordination, sensitivity to resistive faults, or suitability for field use.</p>
+    </section>
+    <section class="source-panel" id="rl-fault-panel" hidden><h4>5. Selected Fault Response</h4><p class="source-description" id="rl-fault-label"></p>
+      <div class="source-ratings"><div><span>Phase current</span><strong id="rl-phase">—</strong></div><div><span>Residual current</span><strong id="rl-residual">—</strong></div><div><span>First operating element</span><strong id="rl-trip">—</strong></div></div>
+      <div class="source-table-wrap"><table class="source-table"><thead><tr><th>Function</th><th>I / pickup</th><th>Status</th><th>Relay time (s)</th><th>Clearing time (s)</th></tr></thead><tbody id="rl-response"></tbody></table></div>
+      <p id="rl-clearing" class="source-description"></p>
+      <p class="source-description">Prospective response for a sustained fault with CB closed. Downstream interruption may prevent relay operation; actual sequence is modeled in Tab 7.</p>
+    </section>
+    <section class="source-panel" id="rl-cases-panel" hidden><h4>6. Bolted Fault Response Summary</h4><div class="source-table-wrap"><table class="source-table"><thead><tr><th>Location</th><th>Fault</th><th>Phase (A)</th><th>Residual (A)</th><th>First element</th><th>Clearing (s)</th></tr></thead><tbody id="rl-cases"></tbody></table></div></section>
+  </div>
+</div>

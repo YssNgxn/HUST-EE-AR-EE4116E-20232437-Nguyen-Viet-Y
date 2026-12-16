@@ -1,0 +1,7 @@
+.relay-module .relay-input input[type=number], .relay-module .relay-input select { width:100%; min-width:85px; padding:8px; border:1px solid #dce3eb; border-radius:5px; font:inherit; background:white; color:#1e293b; }
+.relay-module .relay-input input[type=checkbox] { width:18px; height:18px; accent-color:#2563eb; }
+.relay-module .relay-input input:disabled { background:#f1f5f9; color:#94a3b8; }
+#rl-status { font-size:14px; margin:12px 0; color:#475569; }
+#rl-status[data-kind=error], .relay-module td[data-status=FAIL] { color:#b91c1c; }
+#rl-status[data-kind=success], .relay-module td[data-status=PASS] { color:#15803d; }
+.relay-module .source-ratings strong { font-size:clamp(17px,2vw,25px); }

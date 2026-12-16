@@ -13,6 +13,9 @@
       href="{{ url_for('static', filename='css/theory.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/source.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/feeder.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/relay.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recloser.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/coordination.css') }}">
 </head>
 
 <body>
@@ -124,57 +127,30 @@
 
 
         <!-- TAB 4 -->
-        <section id="tab-relay" class="tab-content"
-                 role="tabpanel" aria-labelledby="btn-relay" hidden>
+<section id="tab-relay" class="tab-content"
+         role="tabpanel" aria-labelledby="btn-relay" hidden>
 
-            <h2>04. Feeder Protection Relay Settings</h2>
+    {% include "tabs/relay.html" %}
 
-            <p>
-                Phase and earth overcurrent protection,
-                pickup currents, and operating characteristics.
-            </p>
-
-            <div class="content-panel">
-                <p>To be developed in Milestone 3.</p>
-            </div>
-
-        </section>
+</section>
 
 
         <!-- TAB 5 -->
-        <section id="tab-recloser" class="tab-content"
-                 role="tabpanel" aria-labelledby="btn-recloser" hidden>
+<section id="tab-recloser" class="tab-content"
+         role="tabpanel" aria-labelledby="btn-recloser" hidden>
 
-            <h2>05. Automatic Recloser Settings</h2>
+    {% include "tabs/recloser.html" %}
 
-            <p>
-                Schneider Electric U-Series 27 kV,
-                ADVC controller, and WSOS5-inspired configuration.
-            </p>
-
-            <div class="content-panel">
-                <p>To be developed in Milestone 3.</p>
-            </div>
-
-        </section>
+</section>
 
 
         <!-- TAB 6 -->
-        <section id="tab-coordination" class="tab-content"
-                 role="tabpanel" aria-labelledby="btn-coordination" hidden>
+<section id="tab-coordination" class="tab-content"
+         role="tabpanel" aria-labelledby="btn-coordination" hidden>
 
-            <h2>06. Time-Current Protection Coordination</h2>
+    {% include "tabs/coordination.html" %}
 
-            <p>
-                Time-current characteristics of the feeder relay,
-                automatic recloser, and drop-out fuses.
-            </p>
-
-            <div class="content-panel">
-                <p>To be developed in Milestone 3.</p>
-            </div>
-
-        </section>
+</section>
 
 
         <!-- TAB 7 -->
@@ -209,6 +185,9 @@
 <script src="{{ url_for('static', filename='js/theory.js') }}"></script>
 <script src="{{ url_for('static', filename='js/source.js') }}"></script>
 <script src="{{ url_for('static', filename='js/feeder.js') }}"></script>
+<script src="{{ url_for('static', filename='js/relay.js') }}"></script>
+<script src="{{ url_for('static', filename='js/recloser.js') }}"></script>
+<script src="{{ url_for('static', filename='js/coordination.js') }}"></script>
 
 </body>
 </html>

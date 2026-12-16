@@ -1,0 +1,58 @@
+<div class="source-module recloser-module" id="recloser-module">
+  <h3>Automatic Recloser Settings</h3>
+  <p class="source-description">Schneider Electric U-Series 27 kV reference • ADVC controller • Educational settings model; not a WSOS5-compatible configuration.</p>
+  <div class="source-panel">
+    <h4>Equipment ratings</h4>
+    <div class="source-ratings"><div><span>Rated voltage</span><strong>27 kV</strong></div><div><span>Continuous current</span><strong>630 A</strong></div><div><span>Breaking capacity</span><strong>12.5 kA</strong></div></div>
+    <p class="source-description">Reference: <a href="https://www.se.com/nl/en/download/document/N00-805/" target="_blank" rel="noopener">Schneider Electric U-Series catalog, N00-805</a>. Ratings alone do not establish suitability for installation.</p>
+  </div>
+  <form id="ar-form">
+    <fieldset class="source-panel"><legend>1. Recloser and sequence settings</legend>
+      <div class="source-fields">
+        <label>Opening time (ms)<input type="number" id="ar-opening" min="0" step="any" required></label>
+        <label>Maximum trips (including final lockout)<select id="ar-max"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        <label>Sequence reset time (s)<input type="number" id="ar-reset-time" min="0.001" step="any" required></label>
+        <label class="ar-check"><input type="checkbox" id="ar-enabled"> Automatic reclosing enabled</label>
+      </div>
+      <div class="source-table-wrap ar-sequence"><table class="source-table ar-input"><thead><tr><th>Trip number</th><th>Protection profile</th><th>Dead time after trip (s)</th></tr></thead><tbody id="ar-shots"></tbody></table></div>
+      <p class="source-description">Four trips allow at most three automatic closing attempts. Dead time applies only if another trip is available and closing is permitted.</p>
+    </fieldset>
+    <fieldset class="source-panel"><legend>2. Fast protection profile</legend><div class="source-table-wrap"><table class="source-table ar-input"><thead><tr><th>Function</th><th>Enabled</th><th>Pickup (A primary)</th><th>Curve</th><th>TMS</th><th>Delay (s)</th></tr></thead><tbody id="ar-fast"></tbody></table></div></fieldset>
+    <fieldset class="source-panel"><legend>3. Slow protection profile</legend><div class="source-table-wrap"><table class="source-table ar-input"><thead><tr><th>Function</th><th>Enabled</th><th>Pickup (A primary)</th><th>Curve</th><th>TMS</th><th>Delay (s)</th></tr></thead><tbody id="ar-slow"></tbody></table></div>
+      <p class="source-description">Phase elements use phase RMS current; 50N, 51N and SEF use residual current (3I₀). DT = definite time; SI/VI/EI = IEC inverse-time curves. SEF is modeled as definite time.</p></fieldset>
+    <fieldset class="source-panel"><legend>4. Initiation matrix and closing interlocks</legend>
+      <div class="source-table-wrap"><table class="source-table ar-input"><thead><tr><th>Protection function</th><th>Initiate automatic reclosing</th></tr></thead><tbody id="ar-matrix"></tbody></table></div>
+      <div class="source-fields ar-interlocks">
+        <label class="ar-check"><input type="checkbox" id="ar-hcl"> High-current lockout (HCL)</label>
+        <label>HCL phase-current threshold (A)<input type="number" id="ar-hcl-pickup" min="0.001" step="any" required></label>
+        <label>HCL applicable trip<select id="ar-hcl-shot"><option value="0">Any trip</option><option value="1">Trip 1</option><option value="2">Trip 2</option><option value="3">Trip 3</option><option value="4">Trip 4</option></select></label>
+        <label class="ar-check"><input type="checkbox" id="ar-hlt"> Hot line tag active</label>
+        <label class="ar-check"><input type="checkbox" id="ar-work"> Work tag active</label>
+        <label class="ar-check"><input type="checkbox" id="ar-close"> General closing permissive</label>
+      </div>
+      <p class="source-description">In this simplified model HCL is checked only after a protective trip, and the tags/interlock block automatic closing. Manual/SCADA opening will cancel automatic reclosing in the dynamic simulator.</p>
+    </fieldset>
+    <div class="source-actions"><button type="submit">Calculate &amp; Apply</button><button type="button" id="ar-reset" class="source-secondary">Reset Recloser Defaults</button></div>
+  </form>
+  <p id="ar-status" role="status" aria-live="polite">Loading recloser settings...</p>
+  <div id="ar-results" hidden>
+    <section class="source-panel"><h4>5. Applied trip sequence</h4><div id="ar-sequence-view" class="ar-sequence-view"></div><p id="ar-applied-summary" class="source-description"></p></section>
+    <section class="source-panel" id="ar-assessment-panel" hidden><h4>6. Network reference and preliminary checks</h4>
+      <div class="source-ratings"><div><span>AR load</span><strong id="ar-load">—</strong></div><div><span>Max. downstream 3P</span><strong id="ar-maxfault">—</strong></div><div><span>Min. downstream 1P-G</span><strong id="ar-min-earth">—</strong></div></div>
+      <div class="source-table-wrap"><table class="source-table"><thead><tr><th>Criterion</th><th>Status</th></tr></thead><tbody id="ar-assessment"></tbody></table></div>
+      <p class="source-description">Bolted-fault checks only; fuse selectivity, CTI, transient performance and field suitability are not established here.</p>
+    </section>
+    <section class="source-panel" id="ar-fault-panel" hidden><h4>7. Selected fault response</h4><p id="ar-fault-label" class="source-description"></p>
+      <div class="source-ratings"><div><span>Phase current through AR</span><strong id="ar-phase">—</strong></div><div><span>Residual current through AR</span><strong id="ar-residual">—</strong></div><div><span>Location relative to AR</span><strong id="ar-location">—</strong></div></div>
+      <div class="source-table-wrap"><table class="source-table"><thead><tr><th>Profile</th><th>Function</th><th>I / pickup</th><th>Status</th><th>Operate (s)</th><th>Clear (s)</th></tr></thead><tbody id="ar-response"></tbody></table></div>
+      <h4 class="ar-subheading">Persistent fault sequence preview</h4>
+      <div class="source-table-wrap"><table class="source-table"><thead><tr><th>Trip / attempt</th><th>Profile</th><th>First element</th><th>Clear (s)</th><th>Dead time (s)</th><th>Closing decision</th></tr></thead><tbody id="ar-preview"></tbody></table></div>
+      <p class="source-description">Prospective AR-only response if fault current persists after each closing attempt. Actual operation can be interrupted by a fuse, upstream relay, fault clearance or interlock; Tab 7 will model these events.</p>
+    </section>
+    <section class="source-panel"><h4>8. Settings transfer</h4>
+      <p class="source-description">Capture applied source, feeder, relay and recloser settings in one versioned simulator JSON file. Upload prepares a snapshot for simulation and downloads a copy; Import restores a validated snapshot.</p>
+      <div class="source-actions"><button id="ar-upload" type="button">Upload Settings</button><button id="ar-export" type="button" class="source-secondary">Export JSON</button><button id="ar-import" type="button" class="source-secondary">Import JSON</button><input type="file" id="ar-file" accept=".json,application/json" hidden></div>
+      <p id="ar-transfer-status" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</div>

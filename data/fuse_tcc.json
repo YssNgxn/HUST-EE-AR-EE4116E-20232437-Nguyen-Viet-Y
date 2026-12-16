@@ -1,0 +1,319 @@
+{
+  "schema": "hust-fuse-tcc-v1",
+  "manufacturer_reference": "S&C Positrol Fuse Links",
+  "data_quality": "Approximate graphical readings of published curves, rounded; not original manufacturer numerical data.",
+  "reference_conditions": {
+    "ambient_c": 25,
+    "initial_load_a": 0
+  },
+  "sources": {
+    "K": {
+      "minimum_melting": {
+        "tcc": "165-6",
+        "url": "https://www.sandc.com/globalassets/sac-electric/documents/public---documents/sales-manual-library---external-view/tcc-number-165-6.pdf"
+      },
+      "total_clearing": {
+        "tcc": "165-6-2",
+        "url": "https://www.sandc.com/globalassets/sac-electric/documents/public---documents/sales-manual-library---external-view/tcc-number-165-6-2.pdf"
+      }
+    },
+    "T": {
+      "minimum_melting": {
+        "tcc": "170-6",
+        "url": "https://www.sandc.com/globalassets/sac-electric/documents/public---documents/sales-manual-library---external-view/tcc-number-170-6.pdf"
+      },
+      "total_clearing": {
+        "tcc": "170-6-2",
+        "url": "https://www.sandc.com/globalassets/sac-electric/documents/public---documents/sales-manual-library---external-view/tcc-number-170-6-2.pdf"
+      }
+    }
+  },
+  "preloading_reference": "https://www.sandc.com/globalassets/sac-electric/documents/public---documents/sales-manual-library---external-view/information-bulletin-352-195.pdf",
+  "short_time_model": {
+    "min_melting_floor_s": 0.005,
+    "clearing_floor_s": 0.02,
+    "method": "Educational extrapolation with minimum time floor; not validated below the recorded curve range."
+  },
+  "curves": {
+    "K": {
+      "15": {
+        "minimum_melting": [
+          [
+            33,
+            100
+          ],
+          [
+            41,
+            10
+          ],
+          [
+            78,
+            1
+          ],
+          [
+            215,
+            0.1
+          ],
+          [
+            360,
+            0.03
+          ]
+        ],
+        "total_clearing": [
+          [
+            36,
+            100
+          ],
+          [
+            46,
+            10
+          ],
+          [
+            90,
+            1
+          ],
+          [
+            250,
+            0.1
+          ],
+          [
+            480,
+            0.03
+          ]
+        ]
+      },
+      "25": {
+        "minimum_melting": [
+          [
+            54,
+            100
+          ],
+          [
+            68,
+            10
+          ],
+          [
+            125,
+            1
+          ],
+          [
+            350,
+            0.1
+          ],
+          [
+            580,
+            0.03
+          ]
+        ],
+        "total_clearing": [
+          [
+            58,
+            100
+          ],
+          [
+            76,
+            10
+          ],
+          [
+            145,
+            1
+          ],
+          [
+            410,
+            0.1
+          ],
+          [
+            740,
+            0.03
+          ]
+        ]
+      },
+      "40": {
+        "minimum_melting": [
+          [
+            86,
+            100
+          ],
+          [
+            108,
+            10
+          ],
+          [
+            200,
+            1
+          ],
+          [
+            560,
+            0.1
+          ],
+          [
+            900,
+            0.03
+          ]
+        ],
+        "total_clearing": [
+          [
+            93,
+            100
+          ],
+          [
+            120,
+            10
+          ],
+          [
+            230,
+            1
+          ],
+          [
+            650,
+            0.1
+          ],
+          [
+            1140,
+            0.03
+          ]
+        ]
+      }
+    },
+    "T": {
+      "15": {
+        "minimum_melting": [
+          [
+            33,
+            100
+          ],
+          [
+            49,
+            10
+          ],
+          [
+            100,
+            1
+          ],
+          [
+            360,
+            0.1
+          ],
+          [
+            600,
+            0.03
+          ]
+        ],
+        "total_clearing": [
+          [
+            36,
+            100
+          ],
+          [
+            54,
+            10
+          ],
+          [
+            120,
+            1
+          ],
+          [
+            420,
+            0.1
+          ],
+          [
+            780,
+            0.03
+          ]
+        ]
+      },
+      "25": {
+        "minimum_melting": [
+          [
+            54,
+            100
+          ],
+          [
+            80,
+            10
+          ],
+          [
+            165,
+            1
+          ],
+          [
+            570,
+            0.1
+          ],
+          [
+            970,
+            0.03
+          ]
+        ],
+        "total_clearing": [
+          [
+            58,
+            100
+          ],
+          [
+            88,
+            10
+          ],
+          [
+            190,
+            1
+          ],
+          [
+            660,
+            0.1
+          ],
+          [
+            1240,
+            0.03
+          ]
+        ]
+      },
+      "40": {
+        "minimum_melting": [
+          [
+            86,
+            100
+          ],
+          [
+            128,
+            10
+          ],
+          [
+            260,
+            1
+          ],
+          [
+            900,
+            0.1
+          ],
+          [
+            1500,
+            0.03
+          ]
+        ],
+        "total_clearing": [
+          [
+            93,
+            100
+          ],
+          [
+            140,
+            10
+          ],
+          [
+            300,
+            1
+          ],
+          [
+            1050,
+            0.1
+          ],
+          [
+            1900,
+            0.03
+          ]
+        ]
+      }
+    }
+  }
+}

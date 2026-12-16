@@ -1,0 +1,14 @@
+.recloser-module .ar-input input[type=number], .recloser-module .ar-input select { width:100%; min-width:90px; padding:8px; border:1px solid #dce3eb; border-radius:5px; font:inherit; background:#fff; color:#1e293b; }
+.recloser-module input[type=checkbox] { width:18px; height:18px; accent-color:#2563eb; }
+.recloser-module .ar-check { flex-direction:row; align-items:center; gap:8px; }
+.recloser-module .ar-input input:disabled, .recloser-module .ar-input select:disabled { background:#f1f5f9; color:#94a3b8; }
+.recloser-module .ar-sequence, .recloser-module .ar-interlocks, .recloser-module .ar-subheading { margin-top:18px; }
+#ar-status, #ar-transfer-status { font-size:14px; color:#475569; margin:12px 0; }
+#ar-status[data-kind=error], #ar-transfer-status[data-kind=error], .recloser-module td[data-status=FAIL] { color:#b91c1c; }
+#ar-status[data-kind=success], #ar-transfer-status[data-kind=success], .recloser-module td[data-status=PASS] { color:#15803d; }
+.recloser-module .source-ratings strong { font-size:clamp(17px,2vw,25px); }
+.ar-sequence-view { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.ar-sequence-view .ar-shot { border:1px solid #dce3eb; border-top:3px solid #2563eb; border-radius:6px; background:#f8fafc; padding:12px 16px; min-width:105px; }
+.ar-sequence-view .ar-shot[data-profile=Slow] { border-top-color:#c47e26; }
+.ar-sequence-view .ar-shot strong { display:block; color:#17324d; }
+.ar-sequence-view .ar-gap { color:#64748b; font-size:13px; }
