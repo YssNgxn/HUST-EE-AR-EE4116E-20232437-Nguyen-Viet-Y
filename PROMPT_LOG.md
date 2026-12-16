@@ -484,8 +484,6 @@ The remaining limitation is that successful interface development does not estab
 
 ## 4. Milestone 2 – Power System Modeling and Short-Circuit Calculation
 
-## 4. Milestone 2 – Power System Modeling and Short-Circuit Calculation
-
 ### 4.1. Network Modeling and Calculation Theory
 
 #### M2-P01 – Network Model Definition
@@ -714,7 +712,115 @@ Detailed numerical validation and complete integration testing remain necessary 
 
 ## 5. Milestone 3 – Protection Settings and Coordination
 
-To be completed after Milestone 3.
+### 5.1. Feeder Protection and Recloser Configuration
+
+#### M3-P01 – Feeder Protection Relay
+
+**Prompt**
+
+> Hãy xây dựng Tab 4 cho phép cài đặt các chức năng bảo vệ quá dòng pha và quá dòng chạm đất của rơle đầu xuất tuyến, bao gồm 50P, 51P, 50N và 51N. Bổ sung các đặc tính IEC, dòng điện khởi động, TMS và thời gian cắt của máy cắt. Sử dụng kết quả tính toán ngắn mạch từ các Tab trước để xác định thời gian tác động của rơle.
+
+**AI Response**
+
+The AI prepared the feeder relay configuration module, overcurrent calculation functions, Flask API, default settings, and corresponding web interface.
+
+The implementation includes phase and residual-current protection elements, IEC inverse-time and definite-time characteristics, CT ratio, circuit breaker opening time, and prospective fault response.
+
+**Critical Evaluation**
+
+Primary and secondary CT currents must be distinguished consistently. Operating time and total clearing time must also be distinguished. The implemented protection model does not account for detailed CT saturation, relay tolerance, or breaker variability.
+
+**Result**
+
+The Tab 4 implementation and integration instructions were completed. Full application verification remains pending.
+
+---
+
+#### M3-P02 – Automatic Recloser Settings
+
+**Prompt**
+
+> Sử dụng Recloser Schneider Electric U27 và bộ điều khiển ADVC làm thiết bị tham chiếu, hãy xây dựng giao diện cài đặt Recloser. Giao diện cần có các thông số bảo vệ nhanh và chậm, số lần đóng lại, thời gian chết, thời gian reset, điều kiện khởi động tự động đóng lại và các chức năng khóa đóng lại. Bổ sung chức năng lưu và xuất bộ thông số cài đặt dưới dạng JSON.
+
+**AI Response**
+
+The AI prepared the automatic recloser calculation module, configuration interface, fast and slow protection profiles, reclosing sequence settings, initiation matrix, high-current lockout, and closing permissives.
+
+A versioned JSON settings format was introduced to capture applied network, relay, and recloser configurations, with import and export functions.
+
+**Critical Evaluation**
+
+The default settings are illustrative educational values, not manufacturer factory settings or validated field settings. The interface and JSON format are independent of WSOS5. The static response preview does not establish the dynamic outcome of a fault or repeated reclosing sequence.
+
+**Result**
+
+The Tab 5 implementation and settings transfer functions were prepared and integrated into the project workflow. Dynamic sequence evaluation remains a Milestone 4 task.
+
+---
+
+### 5.2. Fuse Characteristics and Coordination
+
+#### M3-P03 – Fuse Characteristics
+
+**Prompt**
+
+> Hãy xây dựng cơ sở dữ liệu đặc tính thời gian – dòng điện của cầu chì loại K và T. Mỗi cầu chì cần có hai đường đặc tính Minimum Melting và Total Clearing để phục vụ việc tính toán thời gian tác động và phối hợp bảo vệ với Recloser.
+
+**AI Response**
+
+The AI prepared the fuse characteristic calculation module and a JSON data set referencing published S&C Positrol K- and T-speed time-current curves for 15 A, 25 A, and 40 A links.
+
+The module uses logarithmic interpolation within the approximate graphical data range and explicitly labels short-time extrapolations.
+
+**Critical Evaluation**
+
+The available values are approximate graphical readings rather than original manufacturer numerical data. Cold-fuse characteristics do not account for preloading, repeated-shot heating, or cooling. Extrapolated values must not be treated as verified coordination results.
+
+**Result**
+
+The fuse characterization module and its reference documentation were added to the project.
+
+---
+
+#### M3-P04 – Protection Coordination
+
+**Prompt**
+
+> Hãy xây dựng Tab 6 để tổng hợp và biểu diễn các đường đặc tính thời gian – dòng điện của rơle, Recloser và cầu chì trên cùng một đồ thị log-log. Cho phép lựa chọn vị trí và loại sự cố, tính toán khoảng thời gian phối hợp bảo vệ và đánh giá khả năng phối hợp giữa các thiết bị. Bổ sung bảng tổng hợp kết quả và chức năng xuất dữ liệu.
+
+**AI Response**
+
+The AI prepared a logarithmic TCC diagram, selectable device curves, fault selection, prospective device timing, CTI calculations, single-shot fuse-saving and fuse-clearing comparisons, and a bolted-fault summary with CSV export.
+
+The coordination module uses the applied network and protection settings from the previous tabs and distinguishes devices on the actual fault path.
+
+**Critical Evaluation**
+
+Relay-to-recloser coordination considers upstream relay operating time and downstream recloser clearing time. Fuse-based grading is explicitly preliminary because the underlying data are approximate. A static comparison at one fault current does not establish coordination over all conditions, and dynamic sequence effects remain outside the current scope.
+
+**Result**
+
+The Tab 6 implementation and corresponding integration instructions were completed. Complete browser-based and dynamic simulation verification remains pending.
+
+---
+
+### Milestone 3 Evaluation
+
+| Development Task | Status |
+|---|---|
+| Feeder Protection Relay (Tab 4) | Implemented |
+| Automatic Recloser Settings (Tab 5) | Implemented |
+| Fuse Characteristic Model | Implemented |
+| Protection Coordination (Tab 6) | Implemented |
+| Reference Documentation | Prepared |
+| Dynamic Sequence Verification | Pending |
+| Full Application Testing | Pending |
+
+AI assistance was used to prepare the protection calculation modules, configuration interfaces, approximate fuse data, and coordination analysis. The student integrated the provided modules into the existing project.
+
+The implemented protection models are intended for educational demonstration. Further dynamic fault simulation and final application verification are required in Milestone 4.
+
+---
 
 ## 6. Milestone 4 – Dynamic Simulation and Final Documentation
 
@@ -723,3 +829,4 @@ To be completed after Milestone 4.
 ## 7. Final Evaluation
 
 To be completed after the final project verification.
+
