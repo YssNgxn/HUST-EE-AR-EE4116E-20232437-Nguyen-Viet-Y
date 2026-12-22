@@ -824,9 +824,64 @@ The implemented protection models are intended for educational demonstration. Fu
 
 ## 6. Milestone 4 – Dynamic Simulation and Final Documentation
 
-To be completed after Milestone 4.
+The following entries are chronological summaries of the development conversation, not a verbatim transcript.
+
+### M4-P01 – Simulation methodology and Tab 7
+
+**Prompt context (Vietnamese, consolidated)**
+
+Hôm nay chúng ta sẽ xử lí hết toàn bộ phần còn lại. Tiếp tục xây dựng Tab 7, mô phỏng quá trình tác động phối hợp giữa rơle, Recloser và cầu chì theo các thông số đã được Upload Settings.
+
+**AI Response**
+
+The AI prepared an event-driven simulation engine, the simulation API, a dynamic single-line diagram, device state displays, reclosing timers, event logging and CSV export. Scenario presets were prepared for transient and permanent faults, selective fuse isolation, upstream faults and SEF blocking.
+
+**Critical Evaluation**
+
+The model uses prospective RMS currents and ideal protection timers instead of electromagnetic transients. The uploaded configuration is deliberately separated from live form inputs. The fuse model accumulates energized time without cooling, which is an educational approximation rather than a validated thermal model.
+
+**Result**
+
+The Tab 7 implementation package and integration instructions were provided. Browser operation on the student's computer is to be verified independently.
+
+### M4-P02 – TCC reference markers and regression testing
+
+**Prompt context (Vietnamese, consolidated)**
+
+Tiếp tục hoàn thiện và kiểm tra chương trình trước khi nộp. 
+
+**AI Response**
+
+The AI added four bolted-fault current markers at AR, T1, T2 and T3, then ran the existing Python regression suite. Sixteen tests passed in the development workspace. Instructions were provided to run the four main scenarios and test changed dead time, SEF inhibition and other blocking conditions.
+
+**Critical Evaluation**
+
+The TCC reference currents are calculated from the network rather than hard-coded. Backend tests do not establish that the complete Flask application works in the student's browser. The selective fuse scenario depends on the selected fault resistance and approximate fuse data.
+
+**Result**
+
+Updated coordination files and expected scenario results were provided. The student must run the integrated application and record actual GUI behavior.
+
+### M4-P03 – Final documentation and submission
+
+**Actual user message**
+
+> tiếp, làm luôn đến 4.7. Final GitHub Submission
+
+**AI Response**
+
+The AI prepared a technical report using the computed default-model results, a README with installation and reproduction instructions, this Milestone 4 summary, a demonstration script and final Git submission instructions.
+
+**Critical Evaluation**
+
+The report identifies results obtained from the Python backend and does not present them as verified browser measurements. The settings JSON must be exported from the student's application, and the demonstration must use the student's own spoken narration. The Git history must reflect real development work.
+
+**Result**
+
+Submission materials were prepared. The student is responsible for exporting the configuration, completing the browser demonstration, providing the real conversation link and pushing the final files.
 
 ## 7. Final Evaluation
 
-To be completed after the final project verification.
+The project was developed in four stages with AI-assisted planning, calculation, code generation and troubleshooting. The student integrated the supplied modules into the repository. The available backend tests passed; full browser operation and final submission must be confirmed on the student's machine.
 
+The entries in this file are consolidated summaries, not the full original prompts. For the required complete record, include the actual conversation transcript or an accessible conversation share link, where permitted. The student should verify that the lecturer can access it. No test or commit should be presented as completed without evidence.

@@ -1,0 +1,49 @@
+<div class="source-module sim-module" id="simulation-module">
+  <h3>Single-Line Diagram &amp; Dynamic Fault Simulation</h3>
+  <p id="sim-settings-status" class="sim-status" role="status">Waiting for Upload Settings in Tab 5.</p>
+  <section class="source-panel">
+    <h4>Fault configuration</h4>
+    <div class="source-fields sim-fields">
+      <label>Scenario shortcut<select id="sim-preset"><option value="">Custom fault</option><option value="transient">1. Transient main feeder fault</option><option value="permanent">2. Permanent main feeder fault</option><option value="fuse">3. Selective branch fuse</option><option value="upstream">4. Upstream feeder fault</option><option value="sef">SEF blocking example</option></select></label>
+      <label>Fault location<select id="sim-location"></select></label>
+      <label>Fault type<select id="sim-kind"><option value="3P">3P — Three-phase</option><option value="2P">2P — Phase-to-phase</option><option value="1P-G">1P-G — Single-phase to earth</option></select></label>
+      <label>Fault resistance (Ω)<input type="number" id="sim-rf" min="0" step="any" value="0" required></label>
+      <label>Fault nature<select id="sim-nature"><option value="transient">Transient</option><option value="permanent">Permanent</option></select></label>
+      <label>Playback speed<select id="sim-speed"><option value=".2">0.2×</option><option value=".5">0.5×</option><option value="1" selected>1.0×</option><option value="5">5.0× (review)</option></select></label>
+    </div>
+    <div class="source-actions"><button id="sim-start" disabled>Start Simulation</button><button class="source-secondary" id="sim-pause" disabled>Pause</button><button class="source-secondary" id="sim-step" disabled>Next Event</button><button class="source-secondary" id="sim-reset" disabled>Reset Simulation</button></div>
+    <p id="sim-run-status" class="source-description" role="status"></p>
+  </section>
+  <section class="source-panel">
+    <h4>24 kV feeder — single-line diagram</h4>
+    <div class="sim-legend"><span><i class="sim-dot live"></i> Energized</span><span><i class="sim-dot off"></i> De-energized</span><span><i class="sim-dot fault"></i> Fault energized</span><span><i class="sim-dot selected"></i> Selectable fault point</span></div>
+    <div id="sim-diagram" class="sim-diagram"><p class="source-description">Upload settings in Tab 5 to load the actual feeder.</p></div>
+    <div class="sim-progress"><strong id="sim-clock">0 ms</strong><input type="range" id="sim-seek" min="0" max="1" step="any" value="0" aria-label="Simulation timeline" disabled><span id="sim-end">—</span></div>
+    <p id="sim-current" class="source-description">Prospective fault current: —</p>
+    <p id="sim-outcome" class="sim-outcome" hidden></p>
+  </section>
+  <div class="sim-bottom">
+    <section class="source-panel sim-device">
+      <h4>Feeder protection relay</h4>
+      <div class="sim-lcd"><span>CB-F01 · 24 kV</span><strong id="sim-cb-lcd">CLOSED</strong><div id="sim-cb-current">Fault I: 0.00 A</div><div id="sim-cb-function">Ready</div></div>
+      <div class="sim-leds" id="sim-cb-leds"></div>
+      <label class="sim-label">Command origin<select id="sim-origin"><option value="LOCAL">Local</option><option value="SCADA">SCADA</option></select></label>
+      <div class="sim-controls"><button class="sim-open" data-sim-command="cb_open" disabled>OPEN</button><button class="sim-close" data-sim-command="cb_close" disabled>CLOSE</button></div>
+    </section>
+    <section class="source-panel sim-device">
+      <h4>Automatic recloser — ADVC reference</h4>
+      <div class="sim-lcd"><span>AR · 27 kV class</span><strong id="sim-ar-lcd">CLOSED</strong><div id="sim-ar-current">Fault I: 0.00 A</div><div id="sim-ar-timer">Shot 0 / —</div><div id="sim-ar-function">Ready</div></div>
+      <div class="sim-leds" id="sim-ar-leds"></div>
+      <div class="sim-controls"><button class="sim-open" data-sim-command="ar_open" disabled>OPEN</button><button class="sim-close" data-sim-command="ar_close" disabled>CLOSE</button></div>
+      <label class="sim-label">Hot Line Tag <button id="sim-hlt" class="sim-tag" disabled>OFF</button></label>
+      <p class="source-description" id="sim-permissive">Closing permissive: —</p>
+    </section>
+    <section class="source-panel sim-event-panel">
+      <h4>Event log</h4>
+      <div class="sim-log"><table class="source-table"><thead><tr><th>Time (ms)</th><th>Device</th><th>Event</th></tr></thead><tbody id="sim-events"></tbody></table></div>
+      <div class="source-actions"><button id="sim-export" class="source-secondary" disabled>Export Event Log CSV</button></div>
+    </section>
+  </div>
+  <p id="sim-warnings" class="source-description sim-warning"></p>
+  <p class="source-description">Educational RMS event model; no physical device control. Transient fault extinction is modeled after 0.2 s of interruption. Fuse exposure is accumulated without cooling. Generic closing permissives are not U27 hardware specifications.</p>
+</div>

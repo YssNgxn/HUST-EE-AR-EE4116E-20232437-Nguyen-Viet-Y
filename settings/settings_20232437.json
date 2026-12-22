@@ -1,0 +1,255 @@
+{
+  "fault": {
+    "fault_type": "3P",
+    "location_id": "F3",
+    "resistance_ohm": 0
+  },
+  "feeder_config": {
+    "loads": [
+      {
+        "bus": "B1",
+        "fuse_rating_a": 15,
+        "fuse_type": "K",
+        "id": "T1",
+        "loading_percent": 80,
+        "power_factor": 0.9,
+        "rated_kva": 400
+      },
+      {
+        "bus": "B3",
+        "fuse_rating_a": 25,
+        "fuse_type": "K",
+        "id": "T2",
+        "loading_percent": 80,
+        "power_factor": 0.9,
+        "rated_kva": 630
+      },
+      {
+        "bus": "B4",
+        "fuse_rating_a": 40,
+        "fuse_type": "K",
+        "id": "T3",
+        "loading_percent": 80,
+        "power_factor": 0.9,
+        "rated_kva": 1000
+      }
+    ],
+    "recloser_after_bus": "B2",
+    "segments": [
+      {
+        "conductor": "ACSR-95",
+        "id": "L1",
+        "length_km": 2,
+        "r0": 0.65,
+        "r1": 0.32,
+        "r2": 0.32,
+        "x0": 1.15,
+        "x1": 0.35,
+        "x2": 0.35
+      },
+      {
+        "conductor": "ACSR-95",
+        "id": "L2",
+        "length_km": 3,
+        "r0": 0.65,
+        "r1": 0.32,
+        "r2": 0.32,
+        "x0": 1.15,
+        "x1": 0.35,
+        "x2": 0.35
+      },
+      {
+        "conductor": "ACSR-70",
+        "id": "L3",
+        "length_km": 4,
+        "r0": 0.78,
+        "r1": 0.45,
+        "r2": 0.45,
+        "x0": 1.2,
+        "x1": 0.36,
+        "x2": 0.36
+      },
+      {
+        "conductor": "ACSR-70",
+        "id": "L4",
+        "length_km": 6,
+        "r0": 0.78,
+        "r1": 0.45,
+        "r2": 0.45,
+        "x0": 1.2,
+        "x1": 0.36,
+        "x2": 0.36
+      }
+    ]
+  },
+  "recloser_config": {
+    "ar_enabled": true,
+    "ar_initiation": {
+      "50N": true,
+      "50P": true,
+      "51N": true,
+      "51P": true,
+      "SEF": false
+    },
+    "close_permitted": true,
+    "dead_times_s": [
+      0.5,
+      2,
+      5
+    ],
+    "groups": {
+      "Fast": {
+        "50N": {
+          "curve": "DT",
+          "delay_s": 0.02,
+          "enabled": false,
+          "pickup_a": 500,
+          "tms": 1
+        },
+        "50P": {
+          "curve": "DT",
+          "delay_s": 0.02,
+          "enabled": true,
+          "pickup_a": 2000,
+          "tms": 1
+        },
+        "51N": {
+          "curve": "DT",
+          "delay_s": 0.04,
+          "enabled": true,
+          "pickup_a": 20,
+          "tms": 1
+        },
+        "51P": {
+          "curve": "DT",
+          "delay_s": 0.04,
+          "enabled": true,
+          "pickup_a": 50,
+          "tms": 1
+        },
+        "SEF": {
+          "curve": "DT",
+          "delay_s": 2,
+          "enabled": true,
+          "pickup_a": 5,
+          "tms": 1
+        }
+      },
+      "Slow": {
+        "50N": {
+          "curve": "DT",
+          "delay_s": 0.02,
+          "enabled": false,
+          "pickup_a": 500,
+          "tms": 1
+        },
+        "50P": {
+          "curve": "DT",
+          "delay_s": 0.02,
+          "enabled": false,
+          "pickup_a": 2000,
+          "tms": 1
+        },
+        "51N": {
+          "curve": "SI",
+          "delay_s": 0.5,
+          "enabled": true,
+          "pickup_a": 20,
+          "tms": 0.15
+        },
+        "51P": {
+          "curve": "SI",
+          "delay_s": 0.5,
+          "enabled": true,
+          "pickup_a": 50,
+          "tms": 0.3
+        },
+        "SEF": {
+          "curve": "DT",
+          "delay_s": 2,
+          "enabled": true,
+          "pickup_a": 5,
+          "tms": 1
+        }
+      }
+    },
+    "hcl_enabled": true,
+    "hcl_pickup_a": 4000,
+    "hcl_shot": 1,
+    "hot_line_tag": false,
+    "max_trips": 4,
+    "opening_ms": 50,
+    "reset_time_s": 30,
+    "shot_profiles": [
+      "Fast",
+      "Fast",
+      "Slow",
+      "Slow"
+    ],
+    "work_tag": false
+  },
+  "relay_config": {
+    "breaker_opening_ms": 60,
+    "coordination_interval_s": 0.3,
+    "ct_primary_a": 200,
+    "ct_secondary_a": 5,
+    "elements": {
+      "50N": {
+        "curve": "DT",
+        "delay_s": 0.05,
+        "enabled": false,
+        "pickup_a": 600,
+        "tms": 1
+      },
+      "50P": {
+        "curve": "DT",
+        "delay_s": 0.05,
+        "enabled": true,
+        "pickup_a": 3500,
+        "tms": 1
+      },
+      "51N": {
+        "curve": "SI",
+        "delay_s": 0.5,
+        "enabled": true,
+        "pickup_a": 40,
+        "tms": 0.4
+      },
+      "51P": {
+        "curve": "SI",
+        "delay_s": 0.5,
+        "enabled": true,
+        "pickup_a": 60,
+        "tms": 0.55
+      }
+    }
+  },
+  "schema": "hust-ar-settings-v1",
+  "source_config": {
+    "base_mva": 100,
+    "frequency_hz": 50,
+    "grounding": {
+      "method": "zigzag_ngr",
+      "neutral_resistance_ohm": 20,
+      "r0_ohm": 0.2,
+      "x0_ohm": 1
+    },
+    "prefault_pu": 1,
+    "source": {
+      "mode": "power",
+      "reactance_ohm": 8.026633334360579,
+      "short_circuit_mva": 1500,
+      "voltage_kv": 110,
+      "xr_ratio": 10
+    },
+    "transformer": {
+      "loss_kw": 120,
+      "primary_kv": 110,
+      "rated_mva": 25,
+      "secondary_kv": 24,
+      "uk_percent": 10.5,
+      "vector_group": "YNd11"
+    }
+  },
+  "student_id": "20232437"
+}

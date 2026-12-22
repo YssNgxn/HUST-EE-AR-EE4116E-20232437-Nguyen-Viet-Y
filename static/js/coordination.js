@@ -78,6 +78,27 @@
           path.append(node('title',{},s.label));curves.append(path);
         }
       }
+      const refs=p.reference_markers||[],showRefs=$('coord-show-references').checked;
+      const refInfo=$('coord-reference');
+      refInfo.replaceChildren();
+      if(showRefs){
+        refInfo.append(document.createTextNode('Bolted-fault current: '));
+        refs.forEach((r,i)=>{
+          const label=document.createElement('strong');
+          label.style.color=r.color;
+          label.textContent=r.label+' ('+r.id+'): '+fmt(r.current_a,1)+' A';
+          if(i)refInfo.append(document.createTextNode(' | '));
+          refInfo.append(label);
+          if(r.current_a<=0||r.current_a<low||r.current_a>high)return;
+          const px=x(r.current_a);
+          const line=node('line',{x1:px,x2:px,y1:T,y2:H-B,stroke:r.color,'stroke-dasharray':'7 4','stroke-width':1.5,opacity:.85});
+          line.append(node('title',{},r.label+' — '+fmt(r.current_a,1)+' A (bolted)'));
+          curves.append(line);
+          const tx=Math.min(Math.max(px,L+15),W-R-15),ty=T+42+i*17;
+          curves.append(node('rect',{x:tx-13,y:ty-11,width:26,height:15,rx:3,fill:'#fff',stroke:r.color,'stroke-width':.7}));
+          curves.append(node('text',{x:tx,y:ty,'text-anchor':'middle','font-size':10,'font-weight':600,fill:r.color},r.label));
+        });
+      }
       if(p.fault_marker_a>0&&p.fault_marker_a>=low&&p.fault_marker_a<=high){
         const px=x(p.fault_marker_a);curves.append(node('line',{x1:px,x2:px,y1:T,y2:H-B,stroke:'#111827','stroke-dasharray':'3 5','stroke-width':1.4}));
         const tx=Math.min(Math.max(px,L+52),W-R-52);svg.append(node('rect',{x:tx-49,y:T+4,width:98,height:20,rx:3,fill:'#111827'}));
@@ -90,8 +111,9 @@
       }
       svg.append(curves);
       $('coord-chart').replaceChildren(svg);
-      $('coord-plot-info').textContent=(p.mode==='earth'?'1P-G: phase and residual elements compete because the radial model has equal phase and residual fault magnitudes.':'3P / 2P: phase protection elements only.')+' A vertical marker indicates the selected fault; dots indicate on-path relay/AR responses.';
+      $('coord-plot-info').textContent=(p.mode==='earth'?'1P-G: phase and residual elements compete because the radial model has equal phase and residual fault magnitudes.':'3P / 2P: phase protection elements only.')+' Colored dashed lines mark zero-resistance reference faults when enabled; the black dotted line marks the selected fault. Dots indicate on-path relay/AR responses.';
       const warning=[];
+      if(showRefs&&refs.some(r=>r.current_a<low||r.current_a>high))warning.push('Some reference currents are outside the displayed range. Choose Full range.');
       if(p.unsupported.length)warning.push('No supported curve for '+p.unsupported.join(', ')+'.');
       if(p.fault_marker_a>high||p.fault_marker_a<low)warning.push('Selected current is outside the displayed axis range.');
       if(result.selected.fuse&&[result.selected.fuse.minimum_melting.status,result.selected.fuse.total_clearing.status].includes('short_time_estimate'))warning.push('Selected fuse timing is outside the plotted data: table estimates are unverified.');
@@ -137,6 +159,7 @@
     form.addEventListener('submit',e=>{e.preventDefault();calculate();});
     form.addEventListener('input',()=>{++rev;status('Fault selection changed. Calculate Coordination to update.');});
     $('coord-sync').addEventListener('click',()=>{syncLocations(true);calculate();});
+    $('coord-show-references').addEventListener('change',draw);
     $('coord-basis').addEventListener('change',draw);$('coord-range').addEventListener('change',draw);
     $('coord-toggle-all').addEventListener('click',()=>{if(result){visible=new Set(result.plot.series.map(s=>s.id));showLegend();draw();}});
     $('coord-filter').addEventListener('change',showCases);

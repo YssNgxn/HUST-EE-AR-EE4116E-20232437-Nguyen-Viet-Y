@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/relay.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/recloser.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/coordination.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/simulation.css') }}">
 </head>
 
 <body>
@@ -154,21 +155,12 @@
 
 
         <!-- TAB 7 -->
-        <section id="tab-simulation" class="tab-content"
-                 role="tabpanel" aria-labelledby="btn-simulation" hidden>
+<section id="tab-simulation" class="tab-content"
+         role="tabpanel" aria-labelledby="btn-simulation" hidden>
 
-            <h2>07. Single-Line Diagram and Fault Simulation</h2>
+    {% include "tabs/simulation.html" %}
 
-            <p>
-                Dynamic network visualization, protection operation,
-                automatic reclosing, and event logging.
-            </p>
-
-            <div class="content-panel">
-                <p>To be developed in Milestone 4.</p>
-            </div>
-
-        </section>
+</section>
 
     </main>
 
@@ -188,6 +180,7 @@
 <script src="{{ url_for('static', filename='js/relay.js') }}"></script>
 <script src="{{ url_for('static', filename='js/recloser.js') }}"></script>
 <script src="{{ url_for('static', filename='js/coordination.js') }}"></script>
+<script src="{{ url_for('static', filename='js/simulation.js') }}"></script>
 
 </body>
 </html>

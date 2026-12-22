@@ -1,8 +1,6 @@
-# HUST-EE-AR-EE4116E-20232437-Nguyen-Viet-Y
-
 # Automatic Recloser and Protection Coordination Simulator
 
-## 1. Project Information
+## Project information
 
 - University: Hanoi University of Science and Technology (HUST)
 - School: School of Electrical and Electronics Engineering
@@ -10,376 +8,97 @@
 - Lecturer: Dr. Nguyen Xuan Tung
 - Student: Nguyen Viet Y
 - Student ID: 20232437
-- Academic Semester: 2026.1
+- Semester: 2026.1
 
-## 2. Project Overview
+## Overview
 
-This project aims to develop a web-based simulation
-application for automatic recloser configuration and
-protection coordination in a 24 kV distribution network.
+An educational Flask web application for configuring a 110/24 kV substation and a radial 24 kV distribution feeder, calculating prospective fault currents, setting overcurrent protection, evaluating time-current coordination and visualizing automatic reclosing. The reference equipment is Schneider Electric U-Series 27 kV, ADVC controller, FlexVUE operator interface and WSOS5 configuration software. The web interface is an independent educational implementation.
 
-The application integrates power system calculations,
-overcurrent protection, automatic reclosing logic,
-time-current coordination, and dynamic fault simulation.
+## Features
 
-The calculation engine is developed in Python, while
-the user interface is implemented using HTML, CSS,
-and JavaScript.
+| Tab | Function |
+|---|---|
+| 1 | Theoretical Background |
+| 2 | 110 kV System and 110/24 kV Substation |
+| 3 | 24 kV Distribution Feeder and Loads; 3P, 2P and 1P-G faults |
+| 4 | Feeder Protection Relay Settings |
+| 5 | Automatic Recloser Settings, initiation logic, JSON import/export and Upload Settings |
+| 6 | Log-log TCC, fault-current reference markers, coordination margins and CSV export |
+| 7 | Dynamic single-line diagram, device status, reclosing timers, event log and CSV export |
 
-The project follows a modular and milestone-based
-development approach to support implementation,
-verification, and future expansion.
+## Installation (Windows PowerShell)
 
-## 3. Reference Equipment
+Clone the private repository using an authorized GitHub account, then open the project folder in VS Code.
 
-- Manufacturer: Schneider Electric
-- Auto Recloser: U-Series U27
-- Rated Voltage: 27 kV
-- Rated Continuous Current: 630 A
-- Rated Short-Circuit Breaking Current: 12.5 kA
-- Interruption Technology: Vacuum
-- Controller: ADVC
-- Operator Interface: flexVUE
-- Configuration Software: WSOS5
+```powershell
+git clone https://github.com/YssNgxn/HUST-EE-AR-EE4116E-20232437-Nguyen-Viet-Y.git
+cd HUST-EE-AR-EE4116E-20232437-Nguyen-Viet-Y
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
+```
 
-The application is an educational simulator inspired
-by commercial recloser equipment and configuration
-software.
+Open http://127.0.0.1:5000 in a web browser. Press Ctrl+C in the terminal to stop the server. These commands use the virtual environment executable directly, so PowerShell script activation is not required.
 
-The selected equipment is used as a technical reference
-rather than a complete representation of the commercial
-hardware and controller firmware.
+Reference development environment: Windows, VS Code, Python 3.15.2, Flask 3.1.3.
 
-Final equipment suitability will be evaluated based
-on the calculated network conditions.
+## Usage
 
-## 4. Application Features
+1. Apply the source and transformer inputs in Tab 2, then the feeder and load inputs in Tab 3.
+2. Apply feeder relay settings in Tab 4 and recloser settings in Tab 5.
+3. Inspect the protection curves and margins in Tab 6; select a fault condition and calculate coordination.
+4. In Tab 5, click Calculate & Apply and Upload Settings. The validated snapshot is stored for Tab 7 and exported as a JSON file. After changing any applied configuration, upload again to update the simulator.
+5. In Tab 7 select a scenario, start playback and inspect the single-line diagram, relay/recloser states and event log. Export the CSV if needed.
+6. To restore an exported configuration, use Import JSON in Tab 5, then Upload Settings before running the simulation.
 
-| Tab | Description | Status |
-| --- | --- | --- |
-| 1 | Theoretical Background | Completed |
-| 2 | 110 kV System and 110/24 kV Substation | Completed |
-| 3 | 24 kV Distribution Feeder and Loads | Completed |
-| 4 | Feeder Protection Relay Settings | Planned |
-| 5 | Automatic Recloser Settings | Planned |
-| 6 | Time-Current Protection Coordination | Planned |
-| 7 | Single-Line Diagram and Fault Simulation | Planned |
+### Demonstration scenarios (default settings)
 
-### 4.1. Theoretical Background
+| Scenario | Position | Fault | Rf (ohm) | Nature | Expected model result |
+|---|---|---|---:|---|---|
+| Transient main feeder | F3 | 3P | 0 | Transient | Successful reclose |
+| Permanent main feeder | F3 | 3P | 0 | Permanent | AR lockout after four trips |
+| Selective branch fuse | FT2 | 3P | 60 | Permanent | FCO-2 isolates the branch |
+| Upstream feeder | F0 | 3P | 0 | Permanent | Feeder breaker opens |
+| SEF blocking | F4 | 1P-G | 1000 | Permanent | AR initiation blocked |
 
-The theoretical background module consists of
-eight technical topics:
+## Testing
 
-1. Introduction to Automatic Reclosing.
-2. Recloser Hardware and Operating Principle.
-3. Schneider U-Series and ADVC Controller.
-4. Automatic Reclosing Sequence.
-5. AR Initiation and Blocking Logic.
-6. Three-Level Protection Coordination.
-7. Time-Current Characteristics and Selectivity.
-8. Factors Affecting Protection Coordination.
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
 
-The module includes technical explanations,
-mathematical expressions, equipment specifications,
-single-line diagrams, operating sequences,
-protection logic flowcharts, and illustrative
-time-current characteristics.
+The available backend regression suite passed 16 tests in the development workspace. Browser verification and the recorded demonstration are separate steps. Results depend on the selected settings and model assumptions.
 
-### 4.2. Planned Calculation and Simulation Features
-
-- Power source and transformer modeling.
-- Distribution feeder impedance calculation.
-- Three-phase short-circuit calculation.
-- Phase-to-phase short-circuit calculation.
-- Single-phase-to-earth fault calculation.
-- Phase and earth overcurrent protection settings.
-- IEC inverse-time protection characteristics.
-- Automatic reclosing sequence configuration.
-- AR initiation and blocking logic.
-- Fuse-saving and fuse-blowing coordination.
-- Time-current characteristic visualization.
-- Protection coordination assessment.
-- Dynamic single-line diagram.
-- Fault simulation and event logging.
-- JSON-based settings management.
-
-## 5. Technology Stack
-
-| Technology | Purpose |
-| --- | --- |
-| Python | Backend and electrical calculations |
-| Flask | Web application framework |
-| HTML5 | Application structure |
-| CSS3 | Interface styling and responsive layout |
-| JavaScript | User interaction and dynamic behavior |
-| SVG | Technical diagrams and visualization |
-| JSON | Protection settings and configuration data |
-| Git | Version control |
-| GitHub | Source code repository and development tracking |
-
-## 6. Project Structure
+## Repository organization
 
 ```text
-project/
-├── backend/
-│   ├── __init__.py
-│   ├── power_system.py
-│   ├── transformer.py
-│   ├── source_api.py
-│   ├── feeder.py
-│   ├── short_circuit.py
-│   └── feeder_api.py
-├── data/
-│   ├── network_defaults.json
-│   └── feeder_defaults.json
-├── docs/
-├── settings/
-├── static/
-│   ├── css/
-│   │   ├── style.css
-│   │   ├── theory.css
-│   │   ├── source.css
-│   │   └── feeder.css
-│   ├── images/
-│   │   └── theory/
-│   │       ├── vacuum-interrupter.svg
-│   │       └── recloser-block-diagram.svg
-│   └── js/
-│       ├── app.js
-│       ├── theory.js
-│       ├── source.js
-│       └── feeder.js
-├── templates/
-│   ├── index.html
-│   └── tabs/
-│       ├── theory.html
-│       ├── source.html
-│       └── feeder.html
-├── tests/
-│   └── test_power_system.py
-├── app.py
-├── requirements.txt
-├── .gitignore
-├── PROMPT_LOG.md
-└── README.md
+backend/        Network, protection, coordination and simulation calculations
+data/           Default network/protection inputs and fuse characteristic data
+docs/           Model notes and technical report
+settings/       Exported configuration
+static/         CSS, JavaScript and images
+templates/      HTML and tab components
+tests/          Backend regression tests
+app.py          Flask application entry point
+requirements.txt
+README.md
+PROMPT_LOG.md
+.gitignore
 ```
 
-### Directory and File Descriptions
+## Development milestones
 
-| Directory or File | Description |
-| --- | --- |
-| backend/ | Electrical calculation and simulation modules |
-| data/ | Network and equipment datasets |
-| docs/ | Project reports and technical documentation |
-| settings/ | Protection configuration files |
-| static/css/ | Application stylesheets |
-| static/images/ | Technical diagrams and graphical resources |
-| static/js/ | Frontend JavaScript modules |
-| templates/ | Flask HTML templates |
-| tests/ | Calculation and simulation verification |
-| app.py | Main Flask application |
-| requirements.txt | Python dependencies |
-| PROMPT_LOG.md | AI-assisted development documentation |
-| README.md | Project overview and execution instructions |
+1. Project initialization and theoretical background.
+2. Power system modeling and short-circuit calculations.
+3. Protection settings, fuse modeling and coordination.
+4. Dynamic simulation, regression testing and submission documentation.
 
-Some directories are reserved for implementation
-in subsequent milestones.
+## Reference material
 
+- Schneider Electric: U-Series automatic circuit recloser and ADVC controller technical documentation; WSOS5 configuration software.
+- S&C Electric Company: Positrol K/T fuse time-current curves 165-6, 165-6-2, 170-6 and 170-6-2 (see docs/fuse_model.md).
+- Model assumptions and calculation conventions: docs/coordination_model.md and docs/simulation_model.md.
 
-## 7. Development Progress
+## Limitations
 
-- [x] Milestone 1: Project initialization and theoretical background
-- [x] Milestone 2: Power system modeling and short-circuit calculation
-- [x] Milestone 3: Protection settings and coordination
-- [ ] Milestone 4: Fault simulation, testing, and final documentation
-
-Current status: Milestone 3 development completed.
-
-The power system calculation engine, feeder protection
-relay settings, automatic recloser settings and
-time-current protection coordination have been implemented.
-
-Dynamic fault simulation and final application testing
-will be completed in Milestone 4.
-
-
-### 7.1. Milestone 1 – Completed
-
-- Private GitHub repository established.
-- Development environment configured.
-- Python virtual environment created.
-- Flask application initialized.
-- Modular project directory structure established.
-- Reference recloser equipment selected.
-- Seven-tab web interface implemented.
-- Eight theoretical topics completed.
-- Technical diagrams and mathematical expressions integrated.
-- Interface rendering issues resolved.
-- AI-assisted development documented.
-
-### 7.2. Milestone 2 – Completed
-
-- 110 kV power source modeling.
-- 110/24 kV power transformer modeling.
-- Short-circuit power and system reactance input modes.
-- YNd11 transformer configuration.
-- Zig-zag grounding transformer and neutral grounding resistor.
-- Per-unit and sequence impedance calculations.
-- Configurable 24 kV radial distribution feeder.
-- Distribution transformer and FCO configuration.
-- Configurable recloser location.
-- Three-phase, phase-to-phase, and single-phase-to-earth fault calculations.
-- Phase current and residual current calculations.
-- Fault current distribution visualization.
-- JSON-based communication between frontend and Python backend.
-- Integration of Tab 2 and Tab 3.
-
-The calculation model is based on symmetrical
-components and equivalent Thevenin impedances.
-
-Detailed end-to-end numerical verification remains
-pending.
-
-### 7.3. Milestone 3 – Planned
-
-- Feeder protection relay settings.
-- Automatic recloser protection settings.
-- Automatic reclosing logic matrix.
-- Fuse characteristic modeling.
-- Time-current curve visualization.
-- Protection coordination assessment.
-- Settings import and export.
-
-### 7.4. Milestone 4 – Planned
-
-- Event-driven fault simulation.
-- Dynamic single-line diagram.
-- Protection operation and switching visualization.
-- Event logging.
-- Fault scenario testing.
-- Final technical documentation.
-- Application demonstration video.
-
-### Current Status
-
-Milestones 1 and 2 have been implemented.
-
-The application currently includes three functional
-modules:
-
-- Tab 1: Theoretical Background.
-- Tab 2: 110 kV System and 110/24 kV Substation.
-- Tab 3: 24 kV Distribution Feeder and Loads.
-
-The next development stage focuses on feeder relay
-settings, automatic recloser configuration, fuse
-characteristics, and time-current protection
-coordination.
-
-Full integration and numerical validation remain
-pending.
-
-### AI-Assisted Development
-
-The AI-assisted development process, reconstructed
-prompts, critical evaluations, and implementation
-results are documented in [PROMPT_LOG.md](PROMPT_LOG.md).
-
-## 8. Development Environment and Installation
-
-### 8.1. Development Environment
-
-- Python 3.15.2
-- Flask 3.1.3
-- Visual Studio Code
-- Windows
-- Git
-
-### 8.2. Clone the Repository
-
-```bash
-git clone https://github.com/YssNgxn/HUST-EE-AR-EE4116E-20232437-Nguyen-Viet-Y.git
-```
-
-Navigate to the project directory:
-
-```bash
-cd HUST-EE-AR-EE4116E-20232437-Nguyen-Viet-Y
-```
-
-The repository is private. Authorized GitHub
-access is required.
-
-### 8.3. Create a Virtual Environment
-
-```powershell
-py -m venv .venv
-```
-
-### 8.4. Activate the Virtual Environment
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-If PowerShell prevents script execution, apply
-the following temporary execution policy:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
-```
-
-Then activate the virtual environment again.
-
-### 8.5. Install Dependencies
-
-```powershell
-python -m pip install -r requirements.txt
-```
-
-### 8.6. Run the Application
-
-```powershell
-python app.py
-```
-
-Open the following address in a web browser:
-
-http://127.0.0.1:5000
-
-To stop the development server, press Ctrl+C
-in the terminal.
-
-## 9. References
-
-1. Schneider Electric, U-Series Automatic Circuit
-   Recloser Technical Documentation.
-
-2. Schneider Electric, PowerLogic ADVC Controller
-   Operations Manual.
-
-3. Schneider Electric, WSOS5 Configuration Software
-   Documentation.
-
-4. Eaton, Recloser Technical Documentation and
-   Fuse-Recloser Coordination References.
-
-Additional topic-specific technical references
-are provided within the theoretical background
-module of the application.
-
-## 10. Disclaimer
-
-This application is developed for academic and
-educational purposes only.
-
-The application is an independent simulator and
-is not an official Schneider Electric software product.
-
-Illustrative protection settings, schematic
-characteristics, and simplified network models
-must not be interpreted as validated settings
-for actual electrical installations.
-
-The application is not intended for direct control
-or protection of real power systems.
+The radial sequence-network and event-driven RMS models are simplified educational tools. Fuse curves are approximate graphical estimates, with limited supported ratings and no validated multi-shot thermal/cooling model. No field setting, equipment rating or protection coordination is certified. This application must not be used for operation or protection of real electrical networks.

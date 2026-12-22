@@ -81,7 +81,14 @@ def make_curves(feeder, relay, ar, phase_a, residual_a, fault_type):
     # For a single-phase-to-ground fault in this radial sequence model,
     # |I_phase| = |3I0|. Both types of element can compete on the same abscissa.
     earth = fault_type == '1P-G'
-    currents=[phase_a,residual_a,10000]
+    reference_markers=[]
+    for location_id,label,color in [('F3','AR','#0369a1'),('FT1','T1','#0f766e'),
+                                    ('FT2','T2','#b45309'),('FT3','T3','#6d28d9')]:
+        location=next((loc for loc in feeder['fault_cases'] if loc['id']==location_id),None)
+        if location is not None:
+            reference_markers.append({'id':location_id,'label':label,
+                                      'current_a':location['faults_a'][fault_type],'color':color})
+    currents=[phase_a,residual_a,10000]+[r['current_a'] for r in reference_markers]
     for p in (relay['elements'],ar['groups']['Fast'],ar['groups']['Slow']):
         currents.extend(e['pickup_a'] for e in p.values() if e['enabled'])
     max_current=max(currents)
@@ -106,7 +113,7 @@ def make_curves(feeder, relay, ar, phase_a, residual_a, fault_type):
             series.append({'id':fid+'-'+suffix,'label':cap+' '+suffix,'color':colors[i],'type':'fuse',
                            'dash':'6 4' if suffix=='MM' else '', 'points':[{'current_a':a,'time_s':t} for a,t in c[kind]]})
     return {'series':series,'current_min_a':low,'current_max_a':high,
-            'fault_marker_a':phase_a,'mode':'earth' if earth else 'phase','unsupported':unsupported}
+            'fault_marker_a':phase_a,'reference_markers':reference_markers,'mode':'earth' if earth else 'phase','unsupported':unsupported}
 
 
 def calculate_coordination(feeder, relay_config, recloser_config):
